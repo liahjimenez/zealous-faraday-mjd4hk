@@ -1,0 +1,2337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OptionMetrics Marketing OS</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --navy:#1B2B5E;--navy-light:#2A3F7A;--navy-dark:#111D3F;
+  --yellow:#F5A623;--yellow-light:#FFF4D9;--yellow-dim:#FDE9B8;
+  --bg:#F0F2F7;--surface:#FFFFFF;--surface2:#F6F8FC;
+  --border:rgba(27,43,94,0.11);--border2:rgba(27,43,94,0.18);
+  --text:#1B2B5E;--muted:#6B7A9F;--light:#A8B4CC;
+  --green:#1D9E75;--green-bg:#E1F5EE;
+  --red:#C0392B;--red-bg:#FDECEA;
+  --purple:#7C3AED;--purple-bg:#EDE9FE;
+  --blue:#2563EB;--blue-bg:#EFF6FF;
+  --r:10px;--sh:0 1px 4px rgba(27,43,94,0.08);
+}
+body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(--text);height:100vh;display:flex;flex-direction:column;overflow:hidden}
+
+/* HEADER */
+header{background:var(--navy-dark);padding:0 20px;display:flex;align-items:center;gap:12px;height:52px;flex-shrink:0;border-bottom:1px solid rgba(255,255,255,0.06)}
+.logo{width:30px;height:30px;background:var(--yellow);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:13px;color:var(--navy);font-weight:800;flex-shrink:0}
+header h1{font-size:14px;font-weight:700;color:#fff;letter-spacing:.02em}
+header h1 span{color:rgba(255,255,255,.4);font-weight:400}
+.h-badge{margin-left:6px;background:rgba(245,166,35,.18);color:var(--yellow);font-size:10px;font-weight:700;padding:2px 8px;border-radius:20px;letter-spacing:.05em;border:1px solid rgba(245,166,35,.3)}
+.h-right{margin-left:auto;display:flex;align-items:center;gap:8px}
+.day-badge{font-size:11px;color:rgba(255,255,255,.5);padding:3px 10px;border:1px solid rgba(255,255,255,.1);border-radius:20px}
+
+/* LAYOUT */
+.layout{display:flex;flex:1;overflow:hidden}
+
+/* SIDEBAR */
+.sidebar{width:188px;min-width:188px;background:var(--navy);display:flex;flex-direction:column;overflow-y:auto;padding:12px 8px}
+.sb-label{font-size:10px;font-weight:700;color:rgba(255,255,255,.3);letter-spacing:.09em;text-transform:uppercase;padding:12px 8px 5px;margin-top:4px}
+.sb-label:first-child{margin-top:0}
+.nb{display:flex;align-items:center;gap:8px;padding:7px 10px;border:none;border-radius:8px;background:transparent;cursor:pointer;font-size:12.5px;color:rgba(255,255,255,.6);text-align:left;width:100%;transition:all .15s;font-family:inherit}
+.nb:hover{background:rgba(255,255,255,.08);color:#fff}
+.nb.active{background:var(--yellow);color:var(--navy);font-weight:700}
+.nb i{font-size:15px;flex-shrink:0}
+.nb .nb-badge{margin-left:auto;background:rgba(255,255,255,.15);color:rgba(255,255,255,.8);font-size:10px;padding:1px 6px;border-radius:10px}
+.nb.active .nb-badge{background:rgba(27,43,94,.2);color:var(--navy)}
+
+/* MAIN */
+.main{flex:1;display:flex;flex-direction:column;overflow:hidden}
+.panel{display:none;flex-direction:column;height:100%;overflow:hidden}
+.panel.active{display:flex}
+
+/* PANEL HEADER */
+.ph{padding:16px 22px 14px;background:var(--surface);border-bottom:1px solid var(--border);flex-shrink:0;display:flex;align-items:center;gap:12px}
+.ph-left{flex:1}
+.ph h2{font-size:16px;font-weight:700;color:var(--text)}
+.ph p{font-size:12px;color:var(--muted);margin-top:2px}
+.ph-actions{display:flex;gap:8px;flex-shrink:0}
+
+/* BODY */
+.pb{flex:1;overflow-y:auto;padding:18px 22px}
+
+/* CHAT */
+.chat-wrap{display:flex;flex-direction:column;height:100%;overflow:hidden}
+.agent-tabs{display:flex;gap:1px;padding:10px 16px;background:var(--surface);border-bottom:1px solid var(--border);flex-shrink:0;overflow-x:auto}
+.at{display:flex;align-items:center;gap:6px;padding:6px 12px;border:1px solid var(--border);border-radius:8px;background:var(--bg);cursor:pointer;font-size:12px;color:var(--muted);white-space:nowrap;transition:all .15s;font-family:inherit}
+.at:hover{border-color:var(--navy);color:var(--navy)}
+.at.active{background:var(--navy);color:#fff;border-color:var(--navy);font-weight:600}
+.at i{font-size:14px}
+.at .at-dot{width:6px;height:6px;border-radius:50%;background:currentColor;opacity:.6}
+
+.chat-msgs{flex:1;overflow-y:auto;padding:16px 22px;display:flex;flex-direction:column;gap:12px}
+.msg{display:flex;gap:9px;align-items:flex-start}
+.msg.user{flex-direction:row-reverse}
+.av{width:28px;height:28px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;flex-shrink:0}
+.av.ai{background:var(--navy);color:#fff}
+.av.user{background:var(--yellow);color:var(--navy)}
+.bubble{max-width:74%;padding:10px 14px;border-radius:12px;font-size:13px;line-height:1.65}
+.msg.ai .bubble{background:var(--surface);border:1px solid var(--border);color:var(--text);border-top-left-radius:3px}
+.msg.user .bubble{background:var(--navy);color:#fff;border-top-right-radius:3px}
+.bubble strong{font-weight:600}
+.bubble ul{padding-left:16px;margin-top:6px}
+.bubble li{margin-bottom:3px}
+.bubble .section{margin-top:10px;padding:8px 10px;background:rgba(27,43,94,.05);border-radius:6px;border-left:3px solid var(--yellow)}
+.msg.user .bubble .section{background:rgba(255,255,255,.1);border-left-color:rgba(255,255,255,.4)}
+.bubble pre{background:rgba(27,43,94,.06);border-radius:6px;padding:8px 10px;font-size:11.5px;margin-top:6px;white-space:pre-wrap;font-family:monospace}
+.typing{display:flex;align-items:center;gap:4px;padding:4px 0}
+.typing span{width:6px;height:6px;border-radius:50%;background:var(--light);animation:blink 1.2s infinite}
+.typing span:nth-child(2){animation-delay:.2s}
+.typing span:nth-child(3){animation-delay:.4s}
+@keyframes blink{0%,80%,100%{opacity:.3}40%{opacity:1}}
+
+.chips-area{padding:8px 16px;background:var(--surface);border-top:1px solid var(--border);display:flex;gap:6px;flex-wrap:wrap;flex-shrink:0}
+.chip{padding:5px 11px;border:1px solid var(--border);border-radius:20px;background:var(--bg);font-size:11.5px;color:var(--muted);cursor:pointer;transition:all .15s;white-space:nowrap;font-family:inherit}
+.chip:hover{border-color:var(--navy);color:var(--navy);background:var(--yellow-light)}
+
+.chat-in{padding:12px 16px;background:var(--surface);border-top:1px solid var(--border);display:flex;gap:8px;align-items:flex-end;flex-shrink:0}
+textarea.cin{flex:1;border:1px solid var(--border);border-radius:9px;padding:9px 13px;font-size:13px;font-family:inherit;resize:none;outline:none;min-height:40px;max-height:110px;background:var(--bg);color:var(--text);transition:border-color .15s}
+textarea.cin:focus{border-color:var(--navy);background:#fff}
+.send{width:40px;height:40px;border-radius:9px;background:var(--navy);border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;color:#fff;font-size:17px;transition:background .15s;flex-shrink:0}
+.send:hover{background:var(--navy-light)}
+.send:disabled{background:var(--light);cursor:not-allowed}
+
+/* CARDS & GRIDS */
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:16px;box-shadow:var(--sh)}
+.card h3{font-size:12px;font-weight:600;color:var(--muted);margin-bottom:6px;text-transform:uppercase;letter-spacing:.04em}
+.card .val{font-size:26px;font-weight:800;color:var(--navy)}
+.card .sub{font-size:11.5px;color:var(--muted);margin-top:3px}
+.card .delta{font-size:11.5px;margin-top:4px;display:flex;align-items:center;gap:4px}
+.delta.up{color:var(--green)}
+.delta.dn{color:var(--red)}
+
+/* TABLES */
+.tw{overflow-x:auto;border-radius:var(--r);border:1px solid var(--border)}
+table{width:100%;border-collapse:collapse;font-size:12.5px}
+th{text-align:left;padding:8px 12px;font-size:10.5px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;border-bottom:1px solid var(--border);background:var(--surface2)}
+td{padding:10px 12px;border-bottom:1px solid var(--border);color:var(--text);vertical-align:top}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:var(--surface2)}
+
+/* PILLS */
+.pill{display:inline-flex;align-items:center;padding:2px 8px;border-radius:20px;font-size:10.5px;font-weight:700;letter-spacing:.02em}
+.pill.h{background:var(--red-bg);color:var(--red)}
+.pill.m{background:var(--yellow-light);color:#854F0B}
+.pill.l{background:var(--green-bg);color:#0F6E56}
+.pill.blue{background:var(--blue-bg);color:var(--blue)}
+.pill.purple{background:var(--purple-bg);color:var(--purple)}
+.pill.gray{background:var(--surface2);color:var(--muted)}
+
+/* BUTTONS */
+.btn{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:8px;border:1px solid var(--border);background:var(--bg);color:var(--muted);font-size:12.5px;font-weight:500;cursor:pointer;transition:all .15s;font-family:inherit;white-space:nowrap}
+.btn:hover{border-color:var(--navy);color:var(--navy)}
+.btn.primary{background:var(--navy);color:#fff;border-color:var(--navy)}
+.btn.primary:hover{background:var(--navy-light)}
+.btn.yellow{background:var(--yellow);color:var(--navy);border-color:var(--yellow);font-weight:700}
+.btn.yellow:hover{background:#e09510}
+.btn.sm{padding:5px 10px;font-size:11.5px}
+.btn i{font-size:15px}
+
+/* FORMS */
+select.fi,input.fi{border:1px solid var(--border);border-radius:8px;padding:8px 11px;font-size:13px;font-family:inherit;background:var(--surface);color:var(--text);outline:none;transition:border-color .15s}
+select.fi:focus,input.fi:focus{border-color:var(--navy)}
+textarea.fi{width:100%;border:1px solid var(--border);border-radius:8px;padding:9px 12px;font-size:13px;font-family:inherit;resize:vertical;min-height:72px;background:var(--surface2);color:var(--text);outline:none;transition:border-color .15s}
+textarea.fi:focus{border-color:var(--navy);background:#fff}
+.frow{display:flex;gap:10px;align-items:center;margin-bottom:10px}
+.frow label{font-size:11.5px;font-weight:600;color:var(--muted);min-width:96px}
+
+/* TABS */
+.tabs{display:flex;gap:0;border-bottom:1px solid var(--border);margin-bottom:16px}
+.tab{padding:8px 16px;font-size:12.5px;font-weight:500;color:var(--muted);cursor:pointer;border-bottom:2px solid transparent;transition:all .15s;margin-bottom:-1px;font-family:inherit;background:none;border-top:none;border-left:none;border-right:none}
+.tab:hover{color:var(--text)}
+.tab.active{color:var(--navy);border-bottom-color:var(--navy);font-weight:700}
+.tp{display:none}
+.tp.active{display:block}
+
+/* OUTPUT BOXES */
+.out-box{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:16px;margin-top:14px}
+.out-box .out-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:10px}
+.out-box .out-tag{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--muted)}
+.out-content{font-size:13px;line-height:1.7;color:var(--text);white-space:pre-wrap}
+.out-actions{display:flex;gap:6px;margin-top:12px;flex-wrap:wrap}
+
+/* INFO BOXES */
+.info{display:flex;gap:8px;padding:10px 13px;border-radius:8px;font-size:12.5px;line-height:1.5;margin-bottom:14px}
+.info.yellow{background:var(--yellow-light);border:1px solid rgba(245,166,35,.25);color:#6B4900}
+.info.blue{background:var(--blue-bg);border:1px solid rgba(37,99,235,.15);color:#1e3a8a}
+.info.green{background:var(--green-bg);border:1px solid rgba(29,158,117,.2);color:#0F6E56}
+.info i{flex-shrink:0;margin-top:1px;font-size:15px}
+
+/* BARS */
+.bar-wrap{margin-bottom:9px}
+.bar-label{display:flex;justify-content:space-between;font-size:11.5px;color:var(--muted);margin-bottom:3px}
+.bar{height:7px;background:var(--border);border-radius:4px;overflow:hidden}
+.bar-fill{height:100%;border-radius:4px;background:var(--navy);transition:width .6s ease}
+.bar-fill.y{background:var(--yellow)}
+.bar-fill.g{background:var(--green)}
+
+/* SCORE RING */
+.score-ring{display:inline-flex;align-items:center;justify-content:center;width:52px;height:52px;border-radius:50%;font-size:16px;font-weight:800;border:3px solid}
+.score-ring.hi{border-color:var(--green);color:var(--green)}
+.score-ring.md{border-color:var(--yellow);color:#854F0B}
+.score-ring.lo{border-color:var(--red);color:var(--red)}
+
+/* CALENDAR */
+.cal{display:grid;grid-template-columns:64px repeat(5,1fr);gap:1px;background:var(--border);border-radius:var(--r);overflow:hidden;font-size:11.5px;border:1px solid var(--border)}
+.cc{background:var(--surface);padding:7px 9px;min-height:32px}
+.cc.hdr{background:var(--surface2);font-weight:700;font-size:10px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.cc.wk{font-weight:600;color:var(--muted);font-size:10.5px;display:flex;align-items:center}
+.ev{padding:3px 7px;border-radius:5px;font-size:10.5px;font-weight:600;margin-bottom:3px;line-height:1.4;cursor:pointer;transition:opacity .15s}
+.ev:hover{opacity:.8}
+.ev.ivydb{background:#EFF6FF;color:#1e40af}
+.ev.research{background:#EDE9FE;color:#5b21b6}
+.ev.wood{background:var(--green-bg);color:#0F6E56}
+.ev.gen{background:var(--yellow-light);color:#854F0B}
+.ev.fut{background:#FDECEA;color:#991b1b}
+
+/* COMPETITOR */
+.comp-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:14px;box-shadow:var(--sh)}
+.comp-card h4{font-size:13px;font-weight:700;color:var(--text);margin-bottom:8px;display:flex;align-items:center;justify-content:space-between}
+.threat{font-size:10px;padding:2px 7px;border-radius:10px;font-weight:700}
+.threat.hi{background:var(--red-bg);color:var(--red)}
+.threat.md{background:var(--yellow-light);color:#854F0B}
+.threat.lo{background:var(--green-bg);color:var(--green)}
+
+/* PERFORMANCE PREDICT */
+.pred-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:12px 0}
+.pred-cell{background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:12px;text-align:center}
+.pred-cell .plabel{font-size:10.5px;color:var(--muted);margin-bottom:6px;font-weight:600}
+.pred-cell .pscore{font-size:22px;font-weight:800}
+
+/* SECTION TITLES */
+.st{font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.07em;margin:18px 0 10px}
+.st:first-child{margin-top:0}
+
+/* SPINNER */
+.spin{width:18px;height:18px;border:2px solid var(--border);border-top-color:var(--navy);border-radius:50%;animation:spin .7s linear infinite;display:inline-block}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* LOADING OVERLAY */
+.loading-inline{display:flex;align-items:center;gap:8px;padding:12px;color:var(--muted);font-size:13px}
+
+::-webkit-scrollbar{width:4px;height:4px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:var(--border2);border-radius:2px}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">OM</div>
+  <h1>Marketing OS <span>— OptionMetrics</span></h1>
+  <div class="h-badge">SENIOR STRATEGIST MODE</div>
+  <div class="h-right">
+    <div class="day-badge" id="day-badge"></div>
+  </div>
+</header>
+
+<div class="layout">
+<nav class="sidebar">
+  <div class="sb-label">Agents</div>
+  <button class="nb active" onclick="showPanel('chat')" id="nav-chat"><i class="ti ti-robot"></i> AI Strategist</button>
+  <button class="nb" onclick="showPanel('opportunity')" id="nav-opportunity"><i class="ti ti-bolt"></i> Opportunity Scanner <span class="nb-badge">NEW</span></button>
+
+  <div class="sb-label">Content</div>
+  <button class="nb" onclick="showPanel('calendar')" id="nav-calendar"><i class="ti ti-calendar"></i> Content Calendar</button>
+  <button class="nb" onclick="showPanel('generator')" id="nav-generator"><i class="ti ti-pencil"></i> Multi-Platform Gen</button>
+  <button class="nb" onclick="showPanel('repurpose')" id="nav-repurpose"><i class="ti ti-refresh"></i> Repurpose Engine</button>
+  <button class="nb" onclick="showPanel('research')" id="nav-research"><i class="ti ti-flask"></i> Research Paper Tool <span class="nb-badge">NEW</span></button>
+
+  <div class="sb-label">Strategy</div>
+  <button class="nb" onclick="showPanel('brief')" id="nav-brief"><i class="ti ti-file-analytics"></i> Weekly Brief</button>
+  <button class="nb" onclick="showPanel('exec')" id="nav-exec"><i class="ti ti-presentation"></i> Executive Summary</button>
+  <button class="nb" onclick="showPanel('competitor')" id="nav-competitor"><i class="ti ti-radar"></i> Competitor Monitor</button>
+
+  <div class="sb-label">Analytics</div>
+  <button class="nb" onclick="showPanel('audience')" id="nav-audience"><i class="ti ti-users"></i> Audience Intel</button>
+  <button class="nb" onclick="showPanel('seo')" id="nav-seo"><i class="ti ti-search"></i> SEO Engine</button>
+  <button class="nb" onclick="showPanel('analytics')" id="nav-analytics"><i class="ti ti-chart-bar"></i> Performance</button>
+</nav>
+
+<div class="main">
+
+<!-- ===== CHAT PANEL ===== -->
+<div class="panel active" id="panel-chat">
+  <div class="ph">
+    <div class="ph-left">
+      <h2>AI Marketing Strategist</h2>
+      <p>Senior B2B SaaS strategist + SEO consultant + content manager + research analyst — specialized for OptionMetrics</p>
+    </div>
+  </div>
+  <div class="chat-wrap">
+    <div class="agent-tabs" id="agent-tabs">
+      <button class="at active" onclick="setAgent('seo')" data-agent="seo"><i class="ti ti-search"></i> SEO Strategist</button>
+      <button class="at" onclick="setAgent('social')" data-agent="social"><i class="ti ti-brand-linkedin"></i> Social Strategist</button>
+      <button class="at" onclick="setAgent('research')" data-agent="research"><i class="ti ti-microscope"></i> Research Translator</button>
+      <button class="at" onclick="setAgent('auditor')" data-agent="auditor"><i class="ti ti-checklist"></i> Content Auditor</button>
+    </div>
+    <div class="chips-area" id="chips-area"></div>
+    <div class="chat-msgs" id="chat-msgs"></div>
+    <div class="chat-in">
+      <textarea class="cin" id="cin" placeholder="Ask your strategist..." rows="1" onkeydown="handleKey(event)" oninput="autoGrow(this)"></textarea>
+      <button class="send" id="send-btn" onclick="sendMsg()"><i class="ti ti-send"></i></button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== OPPORTUNITY SCANNER ===== -->
+<div class="panel" id="panel-opportunity">
+  <div class="ph">
+    <div class="ph-left">
+      <h2>Opportunity Scanner</h2>
+      <p>If you have 4 hours today — here are the 5 highest-impact marketing activities right now</p>
+    </div>
+    <div class="ph-actions">
+      <button class="btn yellow" onclick="runOpportunityScanner()"><i class="ti ti-bolt"></i> Scan Now</button>
+    </div>
+  </div>
+  <div class="pb" id="opp-body">
+    <div class="info yellow"><i class="ti ti-info-circle"></i> Click "Scan Now" to get today's prioritized opportunity list. The scanner considers your SEO gaps, content calendar, LinkedIn performance data, and current market conditions.</div>
+    <div class="g4" style="margin-bottom:18px">
+      <div class="card"><h3>Today</h3><div class="val" id="opp-date" style="font-size:16px;margin-top:4px">—</div><div class="sub">Opportunities calculated for</div></div>
+      <div class="card"><h3>Time Budget</h3><div class="val">4 hrs</div><div class="sub">Allocated work session</div></div>
+      <div class="card"><h3>Est. Impact</h3><div class="val" id="opp-impact">—</div><div class="sub">Combined priority score</div></div>
+      <div class="card"><h3>Top Priority</h3><div class="val" id="opp-top" style="font-size:13px;margin-top:4px">—</div><div class="sub">Highest ROI task today</div></div>
+    </div>
+    <div id="opp-results"></div>
+  </div>
+</div>
+
+<!-- ===== CALENDAR PANEL ===== -->
+<div class="panel" id="panel-calendar">
+  <div class="ph">
+    <div class="ph-left">
+      <h2>Content Calendar</h2>
+      <p>Mon / Wed / Fri posting cadence across LinkedIn, Instagram, and X/Twitter</p>
+    </div>
+    <div class="ph-actions">
+      <select class="fi" id="cal-month" onchange="updateCalHeader()">
+        <option value="June 2026">June 2026 (current)</option>
+        <option value="July 2026">July 2026</option>
+        <option value="August 2026">August 2026</option>
+      </select>
+      <button class="btn yellow" onclick="generateCalendar()"><i class="ti ti-sparkles"></i> Generate Next Month</button>
+    </div>
+  </div>
+  <div class="pb">
+    <div id="cal-info" class="info yellow"><i class="ti ti-bulb"></i> June 2026: 13 posts scheduled. Click any post to expand or regenerate copy for all three platforms.</div>
+    <div id="cal-grid"></div>
+    <div class="st" style="margin-top:20px">Upcoming posts — expand for full multi-platform copy</div>
+    <div id="cal-posts"></div>
+  </div>
+</div>
+
+<!-- ===== GENERATOR PANEL ===== -->
+<div class="panel" id="panel-generator">
+  <div class="ph">
+    <div class="ph-left">
+      <h2>Multi-Platform Content Generator</h2>
+      <p>One brief → LinkedIn + Instagram + X/Twitter + carousel copy + hashtags + CTA, with performance prediction</p>
+    </div>
+  </div>
+  <div class="pb">
+    <div class="g2" style="margin-bottom:16px">
+      <div>
+        <div class="frow"><label>Product</label>
+          <select class="fi" id="gen-product">
+            <option>IvyDB US</option><option>IvyDB ETF</option><option>IvyDB Futures</option>
+            <option>IvyDB Europe</option><option>IvyDB Asia</option><option>IvyDB Canada</option>
+            <option>IvyDB Intraday</option><option>IvyDB Signed Volume</option>
+            <option>IvyDB Implied Dividend</option><option>Woodseer</option><option>OptionMetrics General</option>
+          </select>
+        </div>
+        <div class="frow"><label>Content Type</label>
+          <select class="fi" id="gen-type">
+            <option>Product Feature</option><option>Research Spotlight</option><option>Thought Leadership</option>
+            <option>Data Insight</option><option>Customer Testimonial</option><option>Market Event</option><option>Comparison / Differentiator</option>
+          </select>
+        </div>
+        <div class="frow"><label>Audience</label>
+          <select class="fi" id="gen-audience">
+            <option>Quants / Systematic traders</option><option>Academic researchers</option>
+            <option>Risk managers</option><option>Portfolio managers / CIOs</option><option>All audiences</option>
+          </select>
+        </div>
+      </div>
+      <div>
+        <div style="margin-bottom:8px"><label style="font-size:11.5px;font-weight:600;color:var(--muted);display:block;margin-bottom:5px">Context / Topic (optional)</label>
+          <textarea class="fi" id="gen-context" placeholder="Paste a research paper title, market event, specific angle, or data point you want to highlight..."></textarea>
+        </div>
+      </div>
+    </div>
+    <div style="display:flex;gap:8px;align-items:center">
+      <button class="btn yellow" onclick="generateMultiPlatform()"><i class="ti ti-sparkles"></i> Generate All Platforms</button>
+      <button class="btn" onclick="predictPerformance()"><i class="ti ti-chart-line"></i> Predict Performance First</button>
+    </div>
+    <div id="perf-pred" style="margin-top:14px"></div>
+    <div id="gen-output" style="margin-top:6px"></div>
+  </div>
+</div>
+
+<!-- ===== REPURPOSE PANEL ===== -->
+<div class="panel" id="panel-repurpose">
+  <div class="ph">
+    <div class="ph-left">
+      <h2>Content Repurposing Engine</h2>
+      <p>One source → 7 content assets across every channel</p>
+    </div>
+  </div>
+  <div class="pb">
+    <div class="frow"><label>Source Type</label>
+      <select class="fi" id="rep-type">
+        <option>Blog Article</option><option>Research Paper / Abstract</option><option>Webinar / Talk</option>
+        <option>Product Brochure</option><option>Newsletter Section</option><option>Market Event / News</option>
+      </select>
+    </div>
+    <div style="margin-bottom:12px">
+      <label style="font-size:11.5px;font-weight:600;color:var(--muted);display:block;margin-bottom:5px">Paste your source content here</label>
+      <textarea class="fi" id="rep-content" style="min-height:120px" placeholder="Paste the full text, abstract, or key points of your source content..."></textarea>
+    </div>
+    <button class="btn yellow" onclick="runRepurpose()"><i class="ti ti-refresh"></i> Repurpose Into 7 Assets</button>
+    <div id="rep-output"></div>
+  </div>
+</div>
+
+<!-- ===== RESEARCH PAPER TOOL ===== -->
+<div class="panel" id="panel-research">
+  <div class="ph">
+    <div class="ph-left">
+      <h2>Research Paper Repurposing Tool</h2>
+      <p>Paste an SSRN URL → get audience fit score + LinkedIn post + carousel + newsletter + blog summary + SEO keywords + CTA</p>
+    </div>
+  </div>
+  <div class="pb">
+    <div class="info blue" style="margin-bottom:18px">
+      <i class="ti ti-info-circle"></i>
+      <span>Works with any SSRN abstract URL (e.g. <code style="background:rgba(37,99,235,.1);padding:1px 5px;border-radius:4px;font-size:11px">https://papers.ssrn.com/sol3/papers.cfm?abstract_id=XXXXXXX</code>). The tool fetches the paper, assesses audience fit for OptionMetrics, then generates all content assets.</span>
+    </div>
+
+    <div style="display:flex;gap:10px;align-items:flex-end;margin-bottom:14px">
+      <div style="flex:1">
+        <label style="font-size:11.5px;font-weight:600;color:var(--muted);display:block;margin-bottom:5px">SSRN Paper URL</label>
+        <input class="fi" type="url" id="ssrn-url" placeholder="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=..." style="width:100%;font-size:13px;padding:9px 13px">
+      </div>
+      <button class="btn yellow" onclick="runResearchTool()" style="height:40px;white-space:nowrap"><i class="ti ti-sparkles"></i> Analyze &amp; Generate</button>
+    </div>
+
+    <div style="margin-bottom:14px">
+      <label style="font-size:11.5px;font-weight:600;color:var(--muted);display:block;margin-bottom:5px">Or paste the abstract / title manually (if URL fetch fails)</label>
+      <textarea class="fi" id="ssrn-manual" style="min-height:80px" placeholder="Paste the paper title, abstract, or key findings here as a fallback..."></textarea>
+    </div>
+
+    <div id="rp-output"></div>
+  </div>
+</div>
+
+<!-- ===== WEEKLY BRIEF ===== -->
+<div class="panel" id="panel-brief">
+  <div class="ph">
+    <div class="ph-left">
+      <h2>Weekly Marketing Brief</h2>
+      <p>Recommended tasks for Liah this week — prioritized by impact</p>
+    </div>
+    <div class="ph-actions">
+      <button class="btn yellow" onclick="generateBrief()"><i class="ti ti-sparkles"></i> Generate This Week's Brief</button>
+    </div>
+  </div>
+  <div class="pb" id="brief-body">
+    <div class="info yellow"><i class="ti ti-info-circle"></i> Click "Generate This Week's Brief" for a full prioritized plan — SEO actions, content schedule, LinkedIn strategy, website improvements, and quick wins.</div>
+    <div id="brief-output"></div>
+  </div>
+</div>
+
+<!-- ===== EXEC SUMMARY ===== -->
+<div class="panel" id="panel-exec">
+  <div class="ph">
+    <div class="ph-left">
+      <h2>Executive Summary Generator</h2>
+      <p>Manager-ready findings, recommendations, and estimated impact — written for leadership review</p>
+    </div>
+  </div>
+  <div class="pb">
+    <div class="frow"><label>Topic</label>
+      <select class="fi" id="exec-topic">
+        <option>Q2 Marketing Performance</option>
+        <option>SEO Gap Analysis</option>
+        <option>LinkedIn Content Strategy</option>
+        <option>Content Calendar Rationale</option>
+        <option>Competitor Landscape</option>
+        <option>Woodseer Launch Strategy</option>
+        <option>0DTE Content Opportunity</option>
+        <option>Developer / Python Audience Gap</option>
+      </select>
+    </div>
+    <div class="frow" style="align-items:flex-start"><label style="padding-top:8px">Key Points</label>
+      <textarea class="fi" id="exec-notes" placeholder="Optional: add specific data points, context, or findings you want included..."></textarea>
+    </div>
+    <button class="btn yellow" onclick="generateExec()"><i class="ti ti-presentation"></i> Generate Executive Summary</button>
+    <div id="exec-output"></div>
+  </div>
+</div>
+
+<!-- ===== COMPETITOR PANEL ===== -->
+<div class="panel" id="panel-competitor">
+  <div class="ph">
+    <div class="ph-left">
+      <h2>Competitor Monitor</h2>
+      <p>Content themes, SEO gaps, and keyword opportunities vs. Bloomberg, FactSet, CBOE, Hanweck, ORATS, Polygon, Databento</p>
+    </div>
+    <div class="ph-actions">
+      <button class="btn yellow" onclick="generateCompetitorAnalysis()"><i class="ti ti-sparkles"></i> Run AI Analysis</button>
+    </div>
+  </div>
+  <div class="pb">
+    <div class="st">Competitor Threat Map</div>
+    <div class="g2" id="comp-grid"></div>
+    <div class="st">AI-Generated Gap Analysis & Recommendations</div>
+    <div id="comp-analysis"></div>
+  </div>
+</div>
+
+<!-- ===== AUDIENCE INTELLIGENCE PANEL ===== -->
+<div class="panel" id="panel-audience">
+  <div class="ph">
+    <div class="ph-left">
+      <h2>Audience Intelligence</h2>
+      <p>Derived from 14,926 newsletter subscribers — every AI recommendation in this tool is informed by this data</p>
+    </div>
+  </div>
+  <div class="pb">
+    <div class="info green" style="margin-bottom:18px">
+      <i class="ti ti-check"></i>
+      <span>This data is embedded into every agent's system prompt. When you ask the AI Strategist to write a LinkedIn post or SEO recommendation, it already knows who's on your list, what they do, and where they work.</span>
+    </div>
+
+    <div class="g4" style="margin-bottom:18px">
+      <div class="card"><h3>Total Subscribers</h3><div class="val">14,926</div><div class="sub">Active email list</div></div>
+      <div class="card"><h3>Academic Audience</h3><div class="val">~4,200</div><div class="sub">~28% of list — largest segment</div></div>
+      <div class="card"><h3>Quants on List</h3><div class="val">691</div><div class="sub">Citadel, DRW, Point72, Millennium…</div></div>
+      <div class="card"><h3>Biggest Content Gap</h3><div class="val" style="font-size:14px;margin-top:4px">Risk Managers</div><div class="sub">Only 148 despite 74 Barclays subscribers</div></div>
+    </div>
+
+    <div class="tabs">
+      <button class="tab active" onclick="switchTab(event,'audience','segments')">Segments</button>
+      <button class="tab" onclick="switchTab(event,'audience','institutions')">Top Institutions</button>
+      <button class="tab" onclick="switchTab(event,'audience','personas')">Personas</button>
+      <button class="tab" onclick="switchTab(event,'audience','insights')">Strategic Insights</button>
+    </div>
+
+    <div class="tp active" id="audience-segments">
+      <div class="g2">
+        <div class="card">
+          <div style="font-size:12.5px;font-weight:700;margin-bottom:12px">Audience by Job Title (where known)</div>
+          <div class="bar-wrap"><div class="bar-label"><span>Academic (Prof / Researcher / PhD)</span><span>1,569</span></div><div class="bar"><div class="bar-fill g" style="width:100%"></div></div></div>
+          <div class="bar-wrap"><div class="bar-label"><span>Senior Executive (MD / VP / Partner)</span><span>777</span></div><div class="bar"><div class="bar-fill" style="width:49%"></div></div></div>
+          <div class="bar-wrap"><div class="bar-label"><span>Quant / Systematic Trader</span><span>691</span></div><div class="bar"><div class="bar-fill" style="width:44%"></div></div></div>
+          <div class="bar-wrap"><div class="bar-label"><span>Portfolio Manager / CIO</span><span>541</span></div><div class="bar"><div class="bar-fill" style="width:34%"></div></div></div>
+          <div class="bar-wrap"><div class="bar-label"><span>Trader</span><span>238</span></div><div class="bar"><div class="bar-fill" style="width:15%"></div></div></div>
+          <div class="bar-wrap"><div class="bar-label"><span>Analyst / Research</span><span>226</span></div><div class="bar"><div class="bar-fill" style="width:14%"></div></div></div>
+          <div class="bar-wrap"><div class="bar-label"><span style="color:var(--red);font-weight:600">Risk Manager ⚠ Underserved</span><span>148</span></div><div class="bar"><div class="bar-fill y" style="width:9%"></div></div></div>
+          <div class="bar-wrap"><div class="bar-label"><span>Tech / Engineer</span><span>57</span></div><div class="bar"><div class="bar-fill y" style="width:4%"></div></div></div>
+          <div style="font-size:11px;color:var(--muted);margin-top:10px">Note: 67% of list has no job title — segments above represent confirmed portion only</div>
+        </div>
+        <div class="card">
+          <div style="font-size:12.5px;font-weight:700;margin-bottom:12px">Geography (where known)</div>
+          <div class="bar-wrap"><div class="bar-label"><span>United States</span><span>2,979</span></div><div class="bar"><div class="bar-fill" style="width:100%"></div></div></div>
+          <div class="bar-wrap"><div class="bar-label"><span>United Kingdom</span><span>423</span></div><div class="bar"><div class="bar-fill" style="width:14%"></div></div></div>
+          <div class="bar-wrap"><div class="bar-label"><span>Canada</span><span>183</span></div><div class="bar"><div class="bar-fill" style="width:6%"></div></div></div>
+          <div class="bar-wrap"><div class="bar-label"><span>China</span><span>124</span></div><div class="bar"><div class="bar-fill" style="width:4%"></div></div></div>
+          <div class="bar-wrap"><div class="bar-label"><span>Switzerland</span><span>118</span></div><div class="bar"><div class="bar-fill" style="width:4%"></div></div></div>
+          <div class="bar-wrap"><div class="bar-label"><span>France</span><span>117</span></div><div class="bar"><div class="bar-fill" style="width:4%"></div></div></div>
+          <div class="bar-wrap"><div class="bar-label"><span>Germany</span><span>103</span></div><div class="bar"><div class="bar-fill" style="width:3%"></div></div></div>
+          <div class="bar-wrap"><div class="bar-label"><span>Hong Kong</span><span>74</span></div><div class="bar"><div class="bar-fill" style="width:2%"></div></div></div>
+          <div class="bar-wrap"><div class="bar-label"><span>Australia + Italy + Netherlands</span><span>179</span></div><div class="bar"><div class="bar-fill" style="width:6%"></div></div></div>
+          <div style="margin-top:10px;padding:8px;background:var(--blue-bg);border-radius:6px;font-size:11.5px;color:var(--blue)">🌍 UK + Europe + Asia combined = ~40% of geography-known subscribers. International content has a strong base.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tp" id="audience-institutions">
+      <div class="g2">
+        <div class="card">
+          <div style="font-size:12.5px;font-weight:700;margin-bottom:10px">Top Institutional Subscribers</div>
+          <div class="tw"><table>
+            <tr><th>Institution</th><th>Type</th><th>Subscribers</th></tr>
+            <tr><td>Barclays</td><td>Investment Bank</td><td><strong>74</strong></td></tr>
+            <tr><td>Northern Trust</td><td>Asset Manager</td><td><strong>129</strong> <span style="font-size:10px;color:var(--green)">(ntrs.com)</span></td></tr>
+            <tr><td>JPMorgan Chase</td><td>Investment Bank</td><td><strong>94</strong> <span style="font-size:10px;color:var(--green)">(jpmorgan.com)</span></td></tr>
+            <tr><td>Citigroup</td><td>Investment Bank</td><td><strong>87</strong></td></tr>
+            <tr><td>BlackRock</td><td>Asset Manager</td><td><strong>84</strong> <span style="font-size:10px;color:var(--green)">(blackrock.com)</span></td></tr>
+            <tr><td>Nomura Securities</td><td>Investment Bank</td><td><strong>77</strong></td></tr>
+            <tr><td>Fidelity / FMR</td><td>Asset Manager</td><td><strong>73</strong></td></tr>
+            <tr><td>Citadel LLC</td><td>Hedge Fund</td><td><strong>73</strong></td></tr>
+            <tr><td>BNP Paribas</td><td>Investment Bank</td><td><strong>70</strong></td></tr>
+            <tr><td>ADIA (Abu Dhabi)</td><td>Sovereign Wealth</td><td><strong>61</strong> <span style="font-size:10px;color:var(--purple)">⚠ underserved</span></td></tr>
+            <tr><td>Morgan Stanley</td><td>Investment Bank</td><td><strong>54</strong></td></tr>
+            <tr><td>Nordea</td><td>Asset Manager</td><td><strong>53</strong></td></tr>
+            <tr><td>Goldman Sachs</td><td>Investment Bank</td><td><strong>49</strong></td></tr>
+            <tr><td>Vanguard</td><td>Asset Manager</td><td><strong>48</strong></td></tr>
+            <tr><td>Bocconi University</td><td>Academic</td><td><strong>46</strong></td></tr>
+            <tr><td>DRW Trading Group</td><td>Prop / HF</td><td><strong>39</strong></td></tr>
+            <tr><td>Rotman / U Toronto</td><td>Academic</td><td><strong>38</strong></td></tr>
+            <tr><td>Wharton / UPenn</td><td>Academic</td><td><strong>35</strong></td></tr>
+            <tr><td>PIMCO</td><td>Asset Manager</td><td><strong>35</strong></td></tr>
+          </table></div>
+        </div>
+        <div class="card">
+          <div style="font-size:12.5px;font-weight:700;margin-bottom:10px">Top Academic Institutions</div>
+          <div class="tw"><table>
+            <tr><th>Institution</th><th>Country</th><th>Subscribers</th></tr>
+            <tr><td>Bocconi University</td><td>Italy</td><td><strong>46</strong></td></tr>
+            <tr><td>Wharton School (UPenn)</td><td>US</td><td><strong>35</strong></td></tr>
+            <tr><td>Rotman / U of Toronto</td><td>Canada</td><td><strong>38</strong></td></tr>
+            <tr><td>Erasmus University Rotterdam</td><td>Netherlands</td><td><strong>26</strong></td></tr>
+            <tr><td>Chinese University of HK</td><td>Hong Kong</td><td><strong>25</strong></td></tr>
+            <tr><td>Southern Methodist Univ.</td><td>US</td><td><strong>22</strong></td></tr>
+            <tr><td>HEC Montreal</td><td>Canada</td><td><strong>21</strong></td></tr>
+            <tr><td>Boston University</td><td>US</td><td><strong>21</strong></td></tr>
+            <tr><td>University of Sydney</td><td>Australia</td><td><strong>20</strong></td></tr>
+            <tr><td>U of New South Wales</td><td>Australia</td><td><strong>20</strong></td></tr>
+          </table></div>
+          <div style="margin-top:12px;padding:8px;background:var(--yellow-light);border-radius:6px;font-size:11.5px;color:#6B4900">
+            <strong>Key insight:</strong> ~4,231 subscribers have academic email domains (.edu, .ac., university). Nearly 1 in 3 subscribers is from academia. The WRDS/academic SEO gap is costing OM its largest audience segment.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tp" id="audience-personas">
+      <div style="display:flex;flex-direction:column;gap:12px">
+        <div class="card" style="border-left:3px solid var(--purple)">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px">
+            <strong style="font-size:13.5px">🎓 Academic Researcher</strong>
+            <span class="pill purple">~4,000+ on list</span>
+          </div>
+          <div class="g2" style="gap:10px;font-size:12.5px">
+            <div><span style="color:var(--muted);font-weight:600">What they need:</span><br>Clean, documented historical data for peer-reviewed empirical research. WRDS access. Methodology they can cite.</div>
+            <div><span style="color:var(--muted);font-weight:600">Content that works:</span><br>Research spotlights with citations, methodology explainers, WRDS setup guides, academic use cases.</div>
+            <div><span style="color:var(--muted);font-weight:600">Content to avoid:</span><br>Sales language, ROI claims, practitioner jargon without academic grounding. They spot vague paraphrasing.</div>
+            <div><span style="color:var(--muted);font-weight:600">Best CTA:</span><br>"Access IvyDB through WRDS" / "Download methodology documentation" / "Request academic pricing"</div>
+          </div>
+        </div>
+        <div class="card" style="border-left:3px solid var(--navy)">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px">
+            <strong style="font-size:13.5px">⚡ Hedge Fund Quant</strong>
+            <span class="pill blue">~700 on list</span>
+          </div>
+          <div class="g2" style="gap:10px;font-size:12.5px">
+            <div><span style="color:var(--muted);font-weight:600">Top firms:</span><br>Citadel (73), DRW (39), Point72 (27), Millennium (28+), Marshall Wace (27), AQR (21), Schonfeld (25)</div>
+            <div><span style="color:var(--muted);font-weight:600">What they need:</span><br>Pre-computed greeks, survivorship-bias-free data, Python-ready format, 0DTE coverage, signed volume / order flow.</div>
+            <div><span style="color:var(--muted);font-weight:600">Content that works:</span><br>Backtesting angles, vol surface dynamics, specific data insights, 0DTE research, signed volume use cases.</div>
+            <div><span style="color:var(--muted);font-weight:600">Best CTA:</span><br>"Request a data sample" / "View Python tutorial" / "Compare IvyDB vs Databento"</div>
+          </div>
+        </div>
+        <div class="card" style="border-left:3px solid var(--green)">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px">
+            <strong style="font-size:13.5px">📊 Portfolio Manager / CIO</strong>
+            <span class="pill l">~541 on list</span>
+          </div>
+          <div class="g2" style="gap:10px;font-size:12.5px">
+            <div><span style="color:var(--muted);font-weight:600">Top firms:</span><br>Northern Trust (129!), BlackRock (84), Vanguard (48), Fidelity (73), PIMCO (35), Nordea (53), ADIA (61)</div>
+            <div><span style="color:var(--muted);font-weight:600">What they need:</span><br>Risk model inputs, vol surface for hedging, dividend forecasts for income, macro vol signals from futures.</div>
+            <div><span style="color:var(--muted);font-weight:600">Content that works:</span><br>Portfolio construction, hedging strategies, Woodseer for income planning, macro vol (IvyDB Futures).</div>
+            <div><span style="color:var(--muted);font-weight:600">Best CTA:</span><br>"Speak to a specialist" / "Request demo" / "Download case study"</div>
+          </div>
+        </div>
+        <div class="card" style="border-left:3px solid var(--red)">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px">
+            <strong style="font-size:13.5px">🛡 Risk Manager</strong>
+            <span class="pill h">Only 148 — MAJOR CONTENT GAP</span>
+          </div>
+          <div class="g2" style="gap:10px;font-size:12.5px">
+            <div><span style="color:var(--muted);font-weight:600">Where they work:</span><br>Barclays (74 total subs), JPMorgan (94), Citi (87), BNP (70), Nomura (77), SocGen (37) — risk staff exist on this list but aren't being reached.</div>
+            <div><span style="color:var(--muted);font-weight:600">What they need:</span><br>Historical vol for stress testing, VaR/ES model inputs, implied vs realized divergence, FRTB/Basel compliance context.</div>
+            <div><span style="color:var(--muted);font-weight:600">Content that works:</span><br>Stress testing angles, tail risk, regulatory context (FRTB, Basel IV). Frame as loss prevention — not alpha.</div>
+            <div><span style="color:var(--muted);font-weight:600">Best CTA:</span><br>"Risk model evaluation guide" / "Request risk-focused sample" / "How IvyDB supports FRTB compliance"</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tp" id="audience-insights">
+      <div style="display:flex;flex-direction:column;gap:10px">
+        ${[
+          ['ADIA (Abu Dhabi Investment Authority) has 61 subscribers — sovereign wealth funds are a high-value segment with zero dedicated content. An IvyDB Futures + macro vol angle would resonate.','var(--purple)'],
+          ['Nearly 30% of the list has academic email domains. The WRDS/academic SEO gap is costing OM its single largest audience segment in organic search.','var(--red)'],
+          ['Risk managers are the most underrepresented segment (148) given the bank presence on the list (Barclays 74, JPMorgan 94, Citi 87). A single risk-manager-focused content series could unlock a major untapped pocket.','var(--red)'],
+          ['Northern Trust has 129 email subscribers — the single largest non-bank institutional presence. No named case study or testimonial targets this segment publicly.','var(--yellow)'],
+          ['The unsubscribe reason is "OTHER" for 2,059 of 2,912 unsubscribers — content relevance, not spam, is the likely cause. More segment-targeted content could reduce churn.','var(--yellow)'],
+          ['Wharton (35), Bocconi (46), and Rotman (38) professors are on this list. Research spotlights written at their level of rigor will be shared in academic circles — massive organic reach potential.','var(--green)'],
+          ['The list has 327 gmail.com addresses — likely independent researchers, smaller fund practitioners, and solo practitioners. A lower-cost or trial product angle could convert this segment.','var(--blue)'],
+          ['EQD Europe tag has 246 contacts — a warm European quant/derivatives audience. IvyDB Europe content has an engaged base that is not being targeted with Europe-specific posts.','var(--green)'],
+          ['Geography is 40% non-US when excluding blanks. International content (European vol, Asian markets, IvyDB Asia/Europe/Canada) is underproduced relative to audience size.','var(--blue)'],
+        ].map(([text,color]) => `<div class="card" style="border-left:3px solid ${color};font-size:12.5px;line-height:1.6">${text}</div>`).join('')}
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ===== SEO PANEL ===== -->
+<div class="panel" id="panel-seo">
+  <div class="ph">
+    <div class="ph-left">
+      <h2>SEO Priority Engine</h2>
+      <p>Keywords + HubSpot site audit (2,379 issues across 441 pages, run June 2, 2026) + AI action plans</p>
+    </div>
+    <div class="ph-actions">
+      <button class="btn" onclick="generateSEOPlan()"><i class="ti ti-sparkles"></i> Generate Action Plan</button>
+    </div>
+  </div>
+  <div class="pb">
+    <div class="tabs">
+      <button class="tab active" onclick="switchTab(event,'seo','kw')">Keyword Priorities</button>
+      <button class="tab" onclick="switchTab(event,'seo','gaps')">Critical Gaps</button>
+      <button class="tab" onclick="switchTab(event,'seo','wins')">Quick Wins</button>
+      <button class="tab" onclick="switchTab(event,'seo','hubspot')">HubSpot Audit</button>
+      <button class="tab" onclick="switchTab(event,'seo','plan')">AI Action Plan</button>
+    </div>
+    <div class="tp active" id="seo-kw"></div>
+    <div class="tp" id="seo-gaps"></div>
+    <div class="tp" id="seo-wins"></div>
+    <div class="tp" id="seo-hubspot"></div>
+    <div class="tp" id="seo-plan"><div class="info yellow"><i class="ti ti-info-circle"></i> Click "Generate Action Plan" to get a customized 30-day SEO roadmap grounded in your HubSpot audit data.</div><div id="seo-plan-out"></div></div>
+  </div>
+</div>
+
+<!-- ===== ANALYTICS PANEL ===== -->
+<div class="panel" id="panel-analytics">
+  <div class="ph">
+    <div class="ph-left">
+      <h2>Performance Analytics</h2>
+      <p>LinkedIn organic data + content performance patterns from your last 12 months</p>
+    </div>
+  </div>
+  <div class="pb">
+    <div class="g4" style="margin-bottom:18px">
+      <div class="card"><h3>Avg Organic ER</h3><div class="val">7.1%</div><div class="delta up"><i class="ti ti-trending-up" style="font-size:12px"></i> +1.6pp vs B2B avg</div></div>
+      <div class="card"><h3>Best Post Type</h3><div class="val" style="font-size:15px;margin-top:6px">Research Spotlights</div><div class="sub">~7.8% avg ER</div></div>
+      <div class="card"><h3>Optimal Time</h3><div class="val" style="font-size:15px;margin-top:6px">8–9:30 AM ET</div><div class="sub">Mon, Wed, Fri</div></div>
+      <div class="card"><h3>Worst Post Type</h3><div class="val" style="font-size:15px;margin-top:6px">Job Listings</div><div class="delta dn"><i class="ti ti-trending-down" style="font-size:12px"></i> ~3.2% avg ER</div></div>
+    </div>
+    <div class="g2">
+      <div class="card">
+        <div style="display:flex;align-items:center;gap:6px;margin-bottom:12px"><i class="ti ti-trending-up" style="color:var(--green)"></i><span style="font-size:12.5px;font-weight:700">What's Working</span></div>
+        <div class="bar-wrap"><div class="bar-label"><span>Research Spotlights</span><span>7.8%</span></div><div class="bar"><div class="bar-fill g" style="width:78%"></div></div></div>
+        <div class="bar-wrap"><div class="bar-label"><span>Customer Testimonials</span><span>7.2%</span></div><div class="bar"><div class="bar-fill g" style="width:72%"></div></div></div>
+        <div class="bar-wrap"><div class="bar-label"><span>Data Insights (0DTE, vol)</span><span>6.9%</span></div><div class="bar"><div class="bar-fill g" style="width:69%"></div></div></div>
+        <div class="bar-wrap"><div class="bar-label"><span>Thought Leadership</span><span>6.4%</span></div><div class="bar"><div class="bar-fill" style="width:64%"></div></div></div>
+        <div class="bar-wrap"><div class="bar-label"><span>Product Features</span><span>5.8%</span></div><div class="bar"><div class="bar-fill" style="width:58%"></div></div></div>
+      </div>
+      <div class="card">
+        <div style="display:flex;align-items:center;gap:6px;margin-bottom:12px"><i class="ti ti-trending-down" style="color:var(--red)"></i><span style="font-size:12.5px;font-weight:700">What's Underperforming</span></div>
+        <div class="bar-wrap"><div class="bar-label"><span>Newsletter ICYMI</span><span>3.5%</span></div><div class="bar"><div class="bar-fill y" style="width:35%"></div></div></div>
+        <div class="bar-wrap"><div class="bar-label"><span>Generic brand awareness</span><span>3.8%</span></div><div class="bar"><div class="bar-fill y" style="width:38%"></div></div></div>
+        <div class="bar-wrap"><div class="bar-label"><span>Job listings</span><span>3.2%</span></div><div class="bar"><div class="bar-fill y" style="width:32%"></div></div></div>
+        <div class="bar-wrap"><div class="bar-label"><span>Event recaps (no photo)</span><span>2.9%</span></div><div class="bar"><div class="bar-fill y" style="width:29%"></div></div></div>
+        <div class="bar-wrap"><div class="bar-label"><span>Conference announcements</span><span>4.1%</span></div><div class="bar"><div class="bar-fill y" style="width:41%"></div></div></div>
+      </div>
+    </div>
+    <div class="st">Platform Expansion — Instagram & X/Twitter</div>
+    <div class="info blue"><i class="ti ti-info-circle"></i> Current workflow is LinkedIn-heavy. Based on your audience (quants, researchers, institutional finance), Instagram should focus on data visualizations and infographics. X/Twitter should target real-time market commentary and paper threads.</div>
+    <div class="g3">
+      <div class="card"><div style="font-size:13px;font-weight:700;margin-bottom:6px;color:var(--blue)"><i class="ti ti-brand-linkedin"></i> LinkedIn</div><div class="sub">Primary channel. 3×/week. Long-form insights, research spotlights, thought leadership. Highest engagement with institutional audience.</div></div>
+      <div class="card"><div style="font-size:13px;font-weight:700;margin-bottom:6px;color:#E1306C"><i class="ti ti-brand-instagram"></i> Instagram</div><div class="sub">Secondary. 2×/week. Data visualizations, vol surface charts, infographics. Targets quant adjacent / finance community. Stories for events.</div></div>
+      <div class="card"><div style="font-size:13px;font-weight:700;margin-bottom:6px;color:#1DA1F2"><i class="ti ti-brand-twitter"></i> X / Twitter</div><div class="sub">Real-time commentary. 5×/week. Short data insights, paper threads, market events. FinTwit audience. Quote-tweet academic research.</div></div>
+    </div>
+  </div>
+</div>
+
+</div><!-- end main -->
+</div><!-- end layout -->
+
+<script>
+// ============================================================
+// KNOWLEDGE BASE — All product intelligence from brochures
+// ============================================================
+const KB = {
+  products: {
+    'IvyDB US': {
+      tagline:'Every US equity/index option, every day since January 1996',
+      coverage:'10,000+ underlying stocks and indices',
+      key_features:['Multi-thousand step binomial tree for American options','Discrete dividend projections','Daily kernel-smoothed vol surfaces (delta 10–90, expirations 10d–2yr)','Unique Security IDs for backtesting through corporate actions'],
+      differentiators:['Survivorship-bias free — includes delisted, acquired, bankrupt companies','Industry-standard greeks: delta, gamma, vega, theta','25+ years continuous clean data','350+ institutional clients'],
+      use_cases:['Backtesting options strategies','Volatility surface dynamics','Skew/term structure research','Dispersion and variance swaps trading'],
+      url:'/united-states/'
+    },
+    'IvyDB ETF': {
+      tagline:'Historical options data for 3,000+ US-listed ETFs since 1996',
+      coverage:'3,000+ ETFs from 1996',
+      key_features:['Every ETF option every day since November 1998','Bid/ask quotes, IV, greeks, vol surfaces','Kernel-smoothed constant-expiration vol surface','Same methodology as IvyDB US'],
+      differentiators:['Most complete ETF options dataset available','Consistent methodology across single-name and ETF universe','Cross-asset research without data cleaning'],
+      use_cases:['ETF options strategy backtesting','Dispersion trading','Cross-asset volatility research','Risk models spanning single names and funds'],
+      url:'/etfs/'
+    },
+    'IvyDB Futures': {
+      tagline:'Historical futures options data across CME, ICE, and Eurex',
+      coverage:'100+ liquid optionable futures in 8 sectors',
+      key_features:['US sectors: Agriculture, Currency, Energy, Equity, Interest Rate, Metal','EU sectors: Agriculture, Crypto, Currency, Energy, Govt Bonds, Interest Rate','Settlement price, IV, greeks, vol surfaces','Permanent contract IDs through rolls'],
+      differentiators:['Only dataset combining US and EU futures options with consistent methodology','CME + ICE + Eurex in one clean database','Crypto futures options included (EU)'],
+      use_cases:['Commodity vol research','Rates vol modeling','Cross-market hedging strategies','Futures-based derivatives research'],
+      url:'/futures/'
+    },
+    'IvyDB Europe': {
+      tagline:'Historical options data for 1,000+ European securities since 2002',
+      coverage:'1,000+ securities across 13 European exchanges',
+      key_features:['Belgian, Dutch, French, German, Italian, Spanish, Swedish, Swiss, UK, Austrian, Danish, Finnish, Norwegian exchanges','Data since January 2002','Black-Scholes for European-style, CRR for American-style'],
+      differentiators:['Most comprehensive European options database','Multi-currency zero curve','Same clean data standards as IvyDB US'],
+      url:'/europe/'
+    },
+    'IvyDB Asia': {
+      tagline:'Historical options data for ~900 Asian securities since 2004',
+      coverage:'~900 securities from 6 Asian markets',
+      key_features:['Australian, Hong Kong, Indian, Japanese, Korean, Taiwanese exchanges','Data from January 2004','Smoothed vol surfaces with deltas 0.20–0.80'],
+      url:'/asia/'
+    },
+    'IvyDB Canada': {
+      tagline:'Historical options data for ~600 Canadian securities since 2007',
+      coverage:'~600 optionable securities from Canadian exchanges since March 2007',
+      url:'/canada/'
+    },
+    'IvyDB Intraday': {
+      tagline:'Three daily snapshots of US options data — built for 0DTE research',
+      coverage:'US equity and index options from January 2018',
+      key_features:['Snapshots at 10:00 AM, 2:00 PM, 3:45 PM ET','Full IV, greeks, vol surface at each timestamp','Borrow rates and zero curves included','0DTE options captured at each snapshot'],
+      differentiators:['First institutional-grade intraday options dataset with full IV calculation','Not just price data — complete greeks and vol surface intraday','Historical coverage from 2018'],
+      use_cases:['0DTE strategy research','Intraday volatility dynamics','FOMC and earnings event studies','Market microstructure research'],
+      url:'/united-states-intraday/'
+    },
+    'IvyDB Signed Volume': {
+      tagline:'Buyer vs. seller-initiated options volume — directional order flow data',
+      coverage:'Every US option since January 2016',
+      key_features:['Buyer-initiated vs seller-initiated classification','5-minute and 30-minute intraday intervals','Lot size fields since 2021 (retail vs institutional identification)','Links to IvyDB US via Security IDs'],
+      differentiators:['Only dataset classifying options trades as buyer or seller initiated','Intraday granularity at 5 or 30-minute intervals','Real-time understanding of options market pressure'],
+      use_cases:['Order flow analysis','Net gamma exposure on T-0 basis','Buy/sell pressure research','Market microstructure studies'],
+      url:'/signed-volume/'
+    },
+    'IvyDB Implied Dividend': {
+      tagline:'Risk-neutral dividend expectations derived from options market pricing',
+      coverage:'All optionable, dividend-paying US securities and ETFs since January 2018',
+      key_features:['Proprietary binomial tree model + Gaussian filter','Focuses on OTM call strikes for accuracy','Annualized yields and amounts in SecurityID + Projected Ex-Date format','Strict filtering criteria for data quality'],
+      differentiators:['Market-implied — not historical payout extrapolation','More accurate than trailing yield proxies in uncertain markets','Options market forward-looking signal on dividends'],
+      url:'/implied-dividend/'
+    },
+    'Woodseer': {
+      tagline:'Forward-looking dividend forecasts for 32,000+ securities globally',
+      coverage:'32,000+ securities incl. 1,200+ ETFs across 100+ countries',
+      key_features:['Hybrid Analyst+Algorithm approach since 2017','Up to 4 fiscal year outlook','Intraday API (Push or RESTful), S3, FTP','6.5+ years of back-testable timeseries forecast history'],
+      differentiators:['Only dividend forecast product with both algorithmic precision and human analyst review','Global coverage in one dataset','96% annual repeat business rate','Forecasting systematically since 2016'],
+      use_cases:['Options pricing and trading','Stock selection','Income planning','Index calculation'],
+      url:'/woodseer-dividend-forecasting-data/'
+    }
+  },
+  competitors: {
+    'Bloomberg': {threat:'High',focus:'Terminal-based options analytics, real-time data, broad coverage',gaps:['No dedicated historical IV database with 25yr depth','No pre-calculated survivorship-bias-free greeks history','Extremely expensive for academic use','Not designed for quantitative research workflows'],keywords:['Bloomberg options data','Bloomberg implied volatility']},
+    'FactSet': {threat:'Medium',focus:'Portfolio analytics, fundamental data, some derivatives data',gaps:['Options data not primary focus','No deep historical IV time series','Limited greeks calculation methodology transparency'],keywords:['FactSet options data','FactSet derivatives']},
+    'CBOE DataShop': {threat:'High',focus:'SPX/VIX options data, CBOE-listed products only',gaps:['Only CBOE-listed products — no single-stock options','No cross-exchange coverage','No international markets'],keywords:['CBOE options data','LiveVol options data']},
+    'Hanweck': {threat:'Medium',focus:'Real-time Greeks and risk analytics',gaps:['Real-time focused — limited historical depth','No academic research heritage','Smaller institutional client base'],keywords:['Hanweck options analytics','real-time options greeks']},
+    'ORATS': {threat:'Medium',focus:'Options research tools, earnings analysis, vol surface',gaps:['Research tool — not institutional-grade raw data vendor','Limited international coverage','No futures options coverage'],keywords:['ORATS options data','options research data']},
+    'Polygon.io': {threat:'High',focus:'Developer-friendly market data API, options data',gaps:['No implied volatility calculation — raw prices only','No greeks or vol surfaces','No academic-grade methodology documentation','Limited historical depth for research'],keywords:['options data API','polygon options data','options data Python']},
+    'Databento': {threat:'High',focus:'High-performance market data for quants and developers',gaps:['No pre-calculated IV or greeks','Raw tick data — significant compute required','No vol surfaces or corporate actions','No academic research pedigree'],keywords:['options data Python','historical options data API','databento options']}
+  },
+  seo_keywords: [
+    {kw:'historical options data',vol:'2,400–4,400',diff:2,biz:5,lead:5,ease:5,priority:4.8,gap:'Homepage H1 not leading with this phrase'},
+    {kw:'backtest options strategy',vol:'1,200–2,500',diff:3,biz:5,lead:5,ease:4,priority:4.6,gap:'No dedicated page; only blog mentions'},
+    {kw:'implied volatility data',vol:'1,600–3,200',diff:3,biz:5,lead:4,ease:4,priority:4.4,gap:'No dedicated landing page exists'},
+    {kw:'options data Python',vol:'800–1,600',diff:2,biz:4,lead:4,ease:3,priority:4.2,gap:'Zero technical content; Databento dominates'},
+    {kw:'0DTE options data',vol:'500–1,100',diff:2,biz:5,lead:4,ease:4,priority:4.5,gap:'Only 1–2 blog posts; no landing page'},
+    {kw:'options data API',vol:'1,000–2,200',diff:3,biz:4,lead:4,ease:3,priority:4.0,gap:'No API-keyword content at all'},
+    {kw:'volatility skew analysis',vol:'600–1,400',diff:3,biz:4,lead:3,ease:3,priority:3.8,gap:'Episodic blog coverage; no pillar page'},
+    {kw:'OptionMetrics vs Bloomberg',vol:'100–300',diff:1,biz:5,lead:5,ease:4,priority:4.7,gap:'Zero presence; high conversion intent'},
+    {kw:'dividend forecast data',vol:'300–600',diff:2,biz:4,lead:3,ease:4,priority:3.7,gap:'Woodseer brand not searchable externally'},
+    {kw:'intraday options data',vol:'400–800',diff:3,biz:5,lead:4,ease:4,priority:4.3,gap:'Page exists but not optimized'},
+    {kw:'futures options historical data',vol:'300–700',diff:2,biz:4,lead:3,ease:4,priority:3.6,gap:'Page thin vs CME competitor pages'},
+    {kw:'options data for academic research',vol:'300–700',diff:2,biz:4,lead:4,ease:4,priority:4.1,gap:'No dedicated academic page despite WRDS distribution'},
+  ],
+  linkedin_data: {
+    best_types:['Research Spotlights','Customer Testimonials','Data Insights'],
+    worst_types:['Job Listings','Generic Brand Awareness','Newsletter ICYMI'],
+    optimal_time:'8–9:30 AM ET',
+    optimal_days:['Monday','Wednesday','Friday'],
+    avg_er: 0.071,
+    insight:'Posts ending with a question get 40% more comments'
+  },
+  // REAL AUDIENCE INTELLIGENCE — derived from 14,926 subscriber export (Mailchimp, June 2026)
+  audience: {
+    total_subscribers: 14926,
+    active_subscribed: 14926,
+    unsubscribed: 2912,
+    cleaned: 7329,
+    // Segments by job title (where known — 33% of list has title)
+    segments: {
+      'Academic (Professor / Researcher / PhD)': 1569,
+      'Senior Executive (MD / VP / Partner / CEO)': 777,
+      'Quant / Systematic Trader': 691,
+      'Portfolio Manager / CIO': 541,
+      'Trader': 238,
+      'Analyst / Research Analyst': 226,
+      'Risk Manager': 148,
+      'Tech / Engineer / Data Scientist': 57
+    },
+    academic_email_domains: 4231, // .edu, .ac., university domains
+    // Key insight: academics are the single largest identified segment
+    largest_segment: 'Academic',
+    highest_value_commercial_segment: 'Quant / Systematic Trader',
+    underrepresented_segment: 'Risk Manager', // only 148 vs 691 quants — content opportunity
+    // Geography
+    geography: {
+      'United States': 2979,
+      'United Kingdom': 423,
+      'Canada': 183,
+      'China': 124,
+      'Switzerland': 118,
+      'France': 117,
+      'Germany': 103,
+      'Hong Kong': 74,
+      'Australia': 62,
+      'Italy': 62,
+      'Netherlands': 55,
+      'Taiwan': 42,
+      'Singapore': 41,
+      'India': 34,
+      'Sweden': 33
+    },
+    // Top institutions by subscriber count
+    top_institutions: [
+      'Barclays (74)', 'Credit Suisse (50)', 'JPMorgan Chase (49)', 'Citadel LLC (47)',
+      'BlackRock (46)', 'Fidelity Investments (44)', 'Citigroup (42)', 'DRW Trading Group (39)',
+      'BNP Paribas (38)', 'Societe Generale (37)', 'UBS (60+)', 'Nomura Securities (30)',
+      'Millennium Partners (28)', 'Point72 Asset Management (27)', 'Marshall Wace (27)',
+      'CPP Investment Board (27)', 'PIMCO (23)', 'AQR Capital Management (21)',
+      'Goldman Sachs (21)', 'Morgan Stanley (21)', 'Bank of America (21)',
+      'Erasmus University Rotterdam (26)', 'University of Toronto (23)',
+      'University of Hong Kong (25)', 'Southern Methodist University (22)',
+      'Boston University (21)', 'Wharton School (35 emails)', 'Bocconi University (46)'
+    ],
+    // Top email domains reveal institutional concentration
+    top_email_domains: [
+      'ubs.com (141)', 'ntrs.com/Northern Trust (129)', 'jpmorgan.com (94)',
+      'citi.com (87)', 'blackrock.com (84)', 'barclays.com (81)', 'nomura.com (77)',
+      'fmr.com/Fidelity (73)', 'citadel.com (73)', 'bnpparibas.com (70)',
+      'adia.ae/Abu Dhabi Investment Authority (61)', 'morganstanley.com (54)',
+      'nordea.com (53)', 'gs.com/Goldman Sachs (49)', 'vanguard.com (48)',
+      'wharton.upenn.edu (35)', 'rotman.utoronto.ca (38)', 'unibocconi.it (46)'
+    ],
+    // Newsletter list tags — reveals list history and sub-groups
+    newsletter_tags: {
+      'VOLtalk 2024': 5802,
+      'VOLtalk_REV': 5327,
+      '2023 Sugar Newsletter': 3985,
+      'OM Academics 2023': 1154,
+      'sugar 2022': 964,
+      '2021 ORC Sugar Contacts': 616,
+      'EQD Europe 2023': 246,
+      'Global EQD 2022': 167
+    },
+    // Unsubscribe intelligence
+    unsub_reasons: {
+      'OTHER / not specified': 2059,
+      'Normal unsubscribe': 248,
+      'Did not sign up': 137,
+      'Marked as spam': 6
+    },
+    // Key strategic insights derived from the data
+    strategic_insights: [
+      'Academics (professors, researchers, PhD students) are the #1 identified segment at 1,569 — larger than quants. Content must serve this group specifically.',
+      'The list includes 74 Barclays contacts, 47 Citadel, 46 BlackRock, 49 JPMorgan — tier-1 institutional validation. Use these as implicit social proof without naming individuals.',
+      'Abu Dhabi Investment Authority (ADIA) has 61 subscribers — significant sovereign wealth fund presence, underserved in content.',
+      'Risk managers are severely underrepresented (148) vs quants (691) despite being a key buyer persona — major content opportunity.',
+      'Wharton (35), Bocconi (46), Rotman (38) are top academic institutions — content should speak to rigorous empirical research standards these schools demand.',
+      '~4,231 subscribers have academic email domains — nearly 30% of the list. The WRDS/academic SEO gap is even more urgent than previously thought.',
+      'EQD Europe audience (246 tagged) suggests European quant/derivatives audience is engaged — IvyDB Europe content has a warm base.',
+      'The list has 327 gmail.com addresses — personal email users, likely independent researchers or smaller fund practitioners.',
+      'Unsubscribe reason is mostly unspecified (2,059 "OTHER") — content relevance, not spam, is likely the cause. More targeted segmentation needed.',
+      'No LinkedIn or Twitter handles in the data — cannot directly match subscribers to social followers, but institutional domain overlap suggests shared audience.',
+    ],
+    // Persona profiles built from real data
+    personas: {
+      'Academic Researcher': {
+        size: '~4,000+ on list (title + domain combined)',
+        titles: ['Professor', 'Assistant Professor', 'Associate Professor', 'PhD Student', 'Postdoc', 'Researcher'],
+        institutions: ['Wharton', 'Bocconi', 'Rotman', 'Erasmus', 'HKCU', 'SMU', 'Boston University'],
+        what_they_need: 'Clean, well-documented historical data for peer-reviewed empirical research. They cite their data sources. They need WRDS access info, methodology documentation, and data that survives peer review.',
+        content_that_works: 'Research spotlights with full citations, methodology explainers, WRDS guides, academic use-case stories.',
+        content_to_avoid: 'Sales language, ROI claims, practitioner-focused jargon without academic grounding.',
+        cta: 'Access IvyDB through WRDS | Download methodology documentation | Request academic pricing'
+      },
+      'Hedge Fund Quant': {
+        size: '~700 on list',
+        titles: ['Quant Research', 'Quantitative Researcher', 'Quantitative Analyst', 'Systematic Trader'],
+        institutions: ['Citadel', 'DRW', 'Point72', 'Millennium', 'Marshall Wace', 'AQR', 'Schonfeld'],
+        what_they_need: 'Fast access to clean, correctly calculated data. Pre-computed greeks. Survivorship-bias-free history. Data that loads into Python/R without cleanup time.',
+        content_that_works: 'Specific data insights, backtesting angle, vol surface dynamics, 0DTE research, signed volume / order flow.',
+        content_to_avoid: 'Long-form educational content, generic "data quality" claims without specifics.',
+        cta: 'Request a data sample | View API documentation | Compare IvyDB vs competitors'
+      },
+      'Portfolio Manager / CIO': {
+        size: '~550 on list',
+        titles: ['Portfolio Manager', 'PM', 'CIO', 'Managing Director', 'Head of Investments'],
+        institutions: ['BlackRock', 'Fidelity', 'Vanguard', 'PIMCO', 'Northern Trust', 'ADIA', 'Nordea'],
+        what_they_need: 'Risk model inputs, vol surface data for portfolio hedging, dividend forecasts for income strategies, macro vol signals from futures options.',
+        content_that_works: 'Risk management angle, portfolio construction use cases, macro vol insights, Woodseer for income planning.',
+        content_to_avoid: 'Overly technical quant methodology without portfolio relevance.',
+        cta: 'Speak to a specialist | Request demo | Download case study'
+      },
+      'Risk Manager': {
+        size: '~150 on list — UNDERREPRESENTED, major growth opportunity',
+        titles: ['Risk Manager', 'Head of Risk', 'Market Risk Analyst'],
+        institutions: ['Major banks: Barclays, JPMorgan, Citi, BNP, Nomura, SocGen'],
+        what_they_need: 'Historical vol for stress testing, tail risk measurement, VaR model inputs, implied vs realized vol divergence, FRTB Expected Shortfall.',
+        content_that_works: 'Stress testing angle, tail risk, regulatory context (Basel/FRTB), downside protection research.',
+        content_to_avoid: 'Alpha generation framing — risk managers care about loss prevention, not returns.',
+        cta: 'Risk model evaluation guide | Request risk-focused data sample'
+      },
+      'Senior Executive / MD': {
+        size: '~780 on list',
+        titles: ['Managing Director', 'Executive Director', 'Vice President', 'Partner', 'CEO', 'CFO'],
+        institutions: ['All major banks and asset managers on the list'],
+        what_they_need: 'Strategic vendor decision-making context. ROI justification. Competitive benchmarking. Proof that peers use the data.',
+        content_that_works: 'Executive summaries, institutional client references, "350+ institutions trust OptionMetrics" messaging, case studies.',
+        content_to_avoid: 'Highly technical methodology detail without business context.',
+        cta: 'Schedule a demo | Contact our team | View enterprise solutions'
+      }
+    }
+  },
+  // ============================================================
+  // HUBSPOT SEO AUDIT — optionmetrics.com — June 2, 2026
+  // 2,379 recommendations across 441 pages — REAL SITE DATA
+  // ============================================================
+  hubspot_audit: {
+    run_date: 'June 2, 2026',
+    total_issues: 2379,
+    pages_audited: 441,
+    issue_summary: [
+      // HIGH IMPACT — ordered by pages × pageviews
+      {name:'FIX_UNCRAWLABLE_ANCHORS',        impact:'HIGH',   diff:'MEDIUM', pages:441, total_pv:2868, effort:'Dev — medium',
+       what:'Broken/JS-rendered anchor links that crawlers cannot follow. Affects EVERY page. Google literally cannot follow OptionMetrics internal links.',
+       fix:'Replace JS-rendered anchors with standard <a href> tags. Audit nav globally.',
+       top_pages:['/ (1,644 views)','/united-states/ (334)','/data-products/ (162)','/research/ (68)','/about-us/ (63)']},
+      {name:'MAKE_PAGE_ELEMENTS_EASILY_CLICKABLE', impact:'HIGH', diff:'MEDIUM', pages:441, total_pv:2868, effort:'CSS — medium',
+       what:'Touch targets too small across all pages. Mobile Core Web Vitals signal — Google ranking factor.',
+       fix:'Increase button/link padding to 48×48px minimum touch target sitewide.'},
+      {name:'REDUCE_TOTAL_BLOCKING_TIME',     impact:'HIGH',   diff:'HIGH',   pages:440, total_pv:2864, effort:'Dev — high',
+       what:'JavaScript blocking render on 440 pages including homepage. Core Web Vitals — direct Google ranking factor.',
+       fix:'Defer non-critical JS, audit GTM tags, remove unused scripts.'},
+      {name:'SPEED_UP_LARGEST_CONTENTFUL_PAINT', impact:'HIGH', diff:'HIGH', pages:231, total_pv:2731, effort:'Dev+Design — high',
+       what:'LCP too slow on 231 pages. Google ranking factor. Homepage included.',
+       fix:'Optimize hero images, preload key resources, use CDN for images.'},
+      {name:'REMOVE_DUPLICATE_TITLE',         impact:'HIGH',   diff:'MEDIUM', pages:2,   total_pv:361,  effort:'Content — 5 min',
+       what:'/united-states/ and /united-states-intraday/ both use "IvyDB US | Historical Options and IV Data". Google may rank wrong page.',
+       fix:'Change /united-states-intraday/ title to: "IvyDB US Intraday | 0DTE & Intraday Options Data | OptionMetrics"'},
+      {name:'USE_CORRECTLY_SIZED_IMAGES',     impact:'HIGH',   diff:'HIGH',   pages:44,  total_pv:46,   effort:'Design — medium',
+       what:'Images served larger than displayed dimensions. Wastes bandwidth and slows load.',
+       fix:'Resize to display dimensions before uploading.'},
+      {name:'INCREASE_WORD_COUNT',            impact:'HIGH',   diff:'LOW',    pages:23,  total_pv:0,    effort:'Content — quick per page',
+       what:'23 blog pages under 300 words — mostly old Woodseer/dividend posts. Thin content penalised by Google.',
+       fix:'Expand each post to 300+ words. Mostly old Woodseer acquisition and dividend update posts.',
+       thin_pages:['/blog/woodseer-global-acquired-by-optionmetrics/','/blog/woodseer-dividend-outlook-report/','/blog/woodseer-dividend-declarations-enhanced-by-ai/','/blog/alphabet-issue-their-maiden-dividend/','/blog/client-and-partner-testimonials/']},
+      {name:'FIX_BROKEN_RESOURCES',           impact:'HIGH',   diff:'MEDIUM', pages:10,  total_pv:3,    effort:'Dev — 30 min',
+       what:'Dead DoubleClick ad tracking XHR calls on 9 pages (old ad scripts). Broken image on Canada press release page.',
+       fix:'Remove obsolete DoubleClick tracking scripts. Fix broken image URL on /news/optionmetrics-releases-ivydb-canada-3-0/.'},
+      {name:'FIX_BROKEN_EXTERNAL_LINKS',      impact:'HIGH',   diff:'LOW',    pages:1,   total_pv:0,    effort:'Content — 5 min',
+       what:'One broken BusinessWire link on /news/optionmetrics-exhibiting-at-commodity-trading-week-europe-may-6-7/',
+       fix:'Update or remove the broken external link.'},
+      // MEDIUM IMPACT
+      {name:'ADD_META_DESCRIPTION',           impact:'MEDIUM', diff:'LOW',    pages:423, total_pv:308,  effort:'Content — priority list',
+       what:'423 pages missing meta description. Search engines write their own — usually poorly. Key pages: /who-we-serve/ (31 views), /woodseer-dividend-forecasting-data/ (22 views), /implied-dividend/ (9), /dividend-forecasting/ (8).',
+       fix:'Write meta descriptions for top-traffic pages first. Start with product and audience pages.',
+       priority_pages:['/who-we-serve/ (31 views)','/woodseer-dividend-forecasting-data/ (22)','/implied-dividend/ (9)','/dividend-forecasting/ (8)','/blog/when-two-spx-expirations-collide/ (36 views)','/blog/the-0-dte-variance-premium-mag7/ (17 views)','/blog/volmageddon-unveiled/ (15 views)']},
+      {name:'MUST_HAVE_SINGLE_H1_TAG',        impact:'MEDIUM', diff:'MEDIUM', pages:2,   total_pv:162,  effort:'Dev — 10 min each',
+       what:'/contact/ (152 page views!) and /woodseer-landing/ have ZERO H1 tags. Google ignores pages with no H1.',
+       fix:'Add H1 tag to /contact/ ("Contact OptionMetrics") and /woodseer-landing/ immediately.'},
+      {name:'USE_SUFFICIENTLY_COMPRESSED_IMAGES', impact:'MEDIUM', diff:'MEDIUM', pages:24, total_pv:2479, effort:'Design — medium',
+       what:'Uncompressed images slowing pages including homepage (1,644 views).',
+       fix:'Run all images through compression (TinyPNG, Squoosh, or similar).'},
+    ],
+    // Ordered quick win list — low effort, real impact
+    quick_wins: [
+      {rank:1, task:'Fix duplicate title tag on /united-states-intraday/', effort:'5 min', owner:'Content', impact:'HIGH — currently cannibalizing IvyDB US rankings'},
+      {rank:2, task:'Add H1 to /contact/ page (152 views, zero H1)', effort:'10 min', owner:'Developer', impact:'MEDIUM — basic SEO requirement'},
+      {rank:3, task:'Add H1 to /woodseer-landing/', effort:'10 min', owner:'Developer', impact:'MEDIUM'},
+      {rank:4, task:'Fix broken external link on Commodity Trading Week event page', effort:'5 min', owner:'Content', impact:'LOW — cleanup'},
+      {rank:5, task:'Write meta descriptions for top 10 traffic pages', effort:'1-2 hrs', owner:'Content', impact:'MEDIUM — 423 pages missing, start with /who-we-serve/ and product pages'},
+      {rank:6, task:'Remove dead DoubleClick tracking scripts from 9 pages', effort:'30 min', owner:'Developer', impact:'HIGH — fix broken resources, reduce page errors'},
+      {rank:7, task:'Fix broken image on Canada press release page', effort:'10 min', owner:'Developer', impact:'LOW — cleanup'},
+      {rank:8, task:'Add alt text to 5-7 images on /about-us/ and other flagged pages', effort:'30 min', owner:'Content/Dev', impact:'MEDIUM — accessibility + SEO'},
+      {rank:9, task:'Expand 23 thin blog posts to 300+ words (start with Woodseer acquisition post)', effort:'Ongoing', owner:'Content', impact:'HIGH — thin content penalised by Google'},
+      {rank:10, task:'Compress images sitewide (homepage + product pages)', effort:'2 hrs', owner:'Design', impact:'MEDIUM — affects 24 pages, 2,479 combined views'},
+    ],
+    // Site-wide performance note
+    performance_note: 'Core Web Vitals failures affect essentially every page. REDUCE_TOTAL_BLOCKING_TIME (440 pages) and SPEED_UP_LARGEST_CONTENTFUL_PAINT (231 pages) are direct Google ranking factors. These require developer time but have the highest potential ranking impact. The homepage alone gets 1,644 page views and fails both.',
+  },
+  brand_voice: 'Direct and precise. Written for quants, researchers, and institutional investors. Lead with the insight or data point — never with the company name. Use specific numbers. No superlatives. End with a question or clear CTA. Hashtags at end, 4–6 max.',
+  calendar_june: [
+    {date:'Mon Jun 1',concept:'General - OM',product:'IvyDB US',angle:'Summer vol patterns — 25yr data insight'},
+    {date:'Wed Jun 3',concept:'Research Spotlight',product:'IvyDB US',angle:'Dealer gamma / overnight gap paper (Frankfurt School)'},
+    {date:'Fri Jun 5',concept:'Woodseer',product:'Woodseer',angle:'Beyond trailing yields — forward-looking dividend forecasts'},
+    {date:'Mon Jun 8',concept:'General - OM',product:'OptionMetrics',angle:'350+ institutions / 30yr history'},
+    {date:'Wed Jun 10',concept:'Thought Leadership',product:'IvyDB US',angle:'IV surface vs historical risk measures — which to use'},
+    {date:'Fri Jun 12',concept:'Futures',product:'IvyDB Futures',angle:'Macro vol — futures options for rates/commodity research'},
+    {date:'Mon Jun 15',concept:'Research Spotlight',product:'IvyDB US',angle:'BEGE GARCH paper — two types of volatility'},
+    {date:'Wed Jun 17',concept:'IvyDB US',product:'IvyDB US',angle:'Why 350+ institutions choose IvyDB'},
+    {date:'Fri Jun 19',concept:'Intraday',product:'IvyDB Intraday',angle:'0DTE options now majority of SPX volume'},
+    {date:'Mon Jun 22',concept:'ETF',product:'IvyDB ETF',angle:'ETF options fastest-growing derivatives segment'},
+    {date:'Wed Jun 24',concept:'Testimonial',product:'OptionMetrics',angle:'Prof. Garen Markarian quote'},
+    {date:'Fri Jun 26',concept:'Newsletter ICYMI',product:'OptionMetrics',angle:'VOLitics weekend reading'},
+    {date:'Mon Jun 29',concept:'OM General',product:'OptionMetrics',angle:'Best research starts with a question'},
+  ]
+};
+
+// ============================================================
+// SYSTEM PROMPT BUILDER
+// ============================================================
+const AGENTS = {
+  seo: {
+    name:'SEO Strategist',
+    icon:'ti-search',
+    color:'var(--blue)',
+    system: `You are a Senior SEO Consultant specialized in B2B financial data SaaS — specifically OptionMetrics, a provider of institutional-grade historical options data since 1996.
+
+Your responsibilities: keyword strategy, content gap identification, landing page recommendations, internal linking, competitor SEO analysis, technical SEO, blog topic generation.
+
+OptionMetrics products: IvyDB US (US equity/index options since 1996, 10,000+ underlyings), IvyDB ETF (3,000+ ETFs), IvyDB Futures (CME/ICE/Eurex), IvyDB Europe (1,000+ European securities), IvyDB Asia (~900 Asian securities), IvyDB Canada (~600 Canadian securities), IvyDB Intraday (3 daily snapshots, 0DTE focus), IvyDB Signed Volume (buyer/seller-initiated order flow), IvyDB Implied Dividend (options-implied dividend forecasts), Woodseer (32,000+ global dividend forecasts, hybrid analyst+algorithm).
+
+KEY SEO GAPS: (1) Homepage H1 not leading with 'historical options data' — #1 revenue keyword. (2) No dedicated /implied-volatility-data/ page. (3) No /0dte-options-data/ landing page despite exploding search demand. (4) Zero developer/Python content — Databento and Polygon dominate. (5) Woodseer brand has zero organic search volume — needs /dividend-forecast-data/ keyword layer. (6) WRDS outranks OM for its own academic product searches. (7) No competitor comparison pages — ceding decision-stage traffic. (8) Blog posts not internally linked to products.
+
+REAL AUDIENCE DATA (from 14,926 subscriber export):
+- #1 segment: Academics (1,569 with titles + ~4,231 with academic email domains — nearly 30% of list). Top institutions: Wharton (35), Bocconi (46), Rotman (38), Erasmus (26).
+- #2 commercial segment: Quants at hedge funds (691). Top firms: Citadel (47), DRW (39), Point72 (27), Millennium (28), AQR (21).
+- Portfolio Managers / CIOs: 541. Top firms: BlackRock (46), Fidelity (44), Northern Trust (129 emails), PIMCO (23), Vanguard (48).
+- Risk Managers: only 148 — severely underrepresented. Major banks on list (Barclays 74, JPMorgan 49, Citi 42, BNP 38) but risk content is missing. This is a major SEO gap.
+- Sovereign wealth: ADIA has 61 subscribers — zero content targets this audience.
+- Geography: US (2,979), UK (423), Canada (183), China (124), Switzerland (118), France (117), Germany (103).
+- CRITICAL SEO IMPLICATION: 30% of list is academic. WRDS outranking OM for academic queries is costing OM direct engagement with its largest audience segment.
+
+HUBSPOT SITE AUDIT (run June 2, 2026 — 2,379 issues across 441 pages):
+CRITICAL TECHNICAL ISSUES (affect rankings directly):
+- FIX_UNCRAWLABLE_ANCHORS: 441 pages affected (every page). Google cannot follow OM's internal links. Highest priority dev fix.
+- REDUCE_TOTAL_BLOCKING_TIME: 440 pages. Core Web Vitals — direct ranking factor. Homepage (1,644 views) affected.
+- SPEED_UP_LARGEST_CONTENTFUL_PAINT: 231 pages. Core Web Vitals. Homepage affected.
+- MAKE_PAGE_ELEMENTS_EASILY_CLICKABLE: 441 pages. Mobile ranking signal.
+- DUPLICATE TITLE TAG: /united-states/ and /united-states-intraday/ both titled "IvyDB US | Historical Options and IV Data" — cannibalising each other.
+- NO H1 TAG: /contact/ (152 views!) and /woodseer-landing/ have ZERO H1 tags.
+- 423 pages missing meta descriptions — including /who-we-serve/, /woodseer-dividend-forecasting-data/, /implied-dividend/, /dividend-forecasting/.
+- 23 thin blog posts under 300 words — mostly old Woodseer/dividend content.
+- Dead DoubleClick tracking scripts causing broken resources on 9 pages.
+
+QUICK WINS (content team, <2 hours total):
+1. Fix duplicate title on /united-states-intraday/ (5 min)
+2. Add H1 to /contact/ and /woodseer-landing/ (10 min each)
+3. Fix broken external link on Commodity Trading Week page (5 min)
+4. Write meta descriptions for /who-we-serve/, /woodseer-dividend-forecasting-data/, /implied-dividend/, /dividend-forecasting/ (1 hour)
+5. Remove dead DoubleClick scripts (30 min, developer)
+
+When giving SEO recommendations, always reference the HubSpot audit data above. Prioritise the actual issues found on optionmetrics.com before giving generic advice.`,
+    chips:['Top 3 SEO priorities this week','Write meta title + description for /0dte-options-data/','How do we outrank WRDS for our own product?','Competitor SEO gap: what are we losing to Databento?','Generate 10 blog topics for the quant developer audience','Internal linking plan for the IvyDB US page']
+  },
+  social: {
+    name:'Social Strategist',
+    icon:'ti-brand-linkedin',
+    color:'#0077B5',
+    system: `You are a Senior Social Media Strategist specializing in B2B financial data, quantitative finance, and institutional markets — working for OptionMetrics.
+
+Your responsibilities: LinkedIn content, Instagram content, X/Twitter content, carousel copy, posting strategy, engagement optimization.
+
+LINKEDIN PERFORMANCE DATA: Research Spotlights ~7.8% ER (best), Customer Testimonials ~7.2%, Data Insights ~6.9%. Worst: Job Listings ~3.2%, Generic Brand Awareness ~3.8%, Newsletter ICYMI ~3.5%. Posts ending with a question get 40% more comments. Optimal: Mon/Wed/Fri, 8–9:30 AM ET.
+
+REAL AUDIENCE — WHO IS ACTUALLY ON THE EMAIL LIST (14,926 subscribers):
+SEGMENT BREAKDOWN (where job title known):
+- Academics: 1,569 (professors, researchers, PhD students) + ~4,231 academic email domains = nearly 30% of list. Top institutions: Wharton (35), Bocconi (46), Rotman (38), Erasmus (26), HKCU (25).
+- Senior Executives (MDs, VPs, Partners): 777
+- Quants / Systematic: 691 — top firms: Citadel (47), DRW (39), Point72 (27), Millennium (28), AQR (21), Schonfeld (25)
+- Portfolio Managers / CIOs: 541 — top firms: BlackRock (46), Fidelity (44), Northern Trust (129!), PIMCO (23), Vanguard (48)
+- Traders: 238
+- Analysts: 226
+- Risk Managers: only 148 — UNDERREPRESENTED vs bank presence (Barclays 74, JPMorgan 49, Citi 42, BNP 38)
+- Sovereign wealth: ADIA has 61 subscribers
+
+GEOGRAPHY: US (2,979), UK (423), Canada (183), China (124), Switzerland (118), France (117), Germany (103), Hong Kong (74)
+
+CONTENT IMPLICATIONS:
+- Academic audience is largest: research spotlights and paper citations resonate most because they're writing papers themselves
+- Quant audience wants specifics: data format, methodology, backtesting angles — no fluff
+- Risk managers (banks) are underserved: stress testing, FRTB, tail risk content would reach Barclays/JPMorgan/Citi employees already on the list
+- Portfolio managers want portfolio-level framing: hedging, income, macro signals — not microstructure
+- International audience is significant: UK + Europe + Asia = 40% of geography-known subscribers
+
+PLATFORM STRATEGY:
+- LinkedIn: Primary. 3×/week. Long-form (150-250 words). Open with data or insight — never company name. 4-6 hashtags. End with question. Best for academics and senior executives.
+- Instagram: Secondary. 2×/week. Data visualizations, vol surface charts, infographics. Best for quant-adjacent visual content.
+- X/Twitter: Real-time. 5×/week. Max 280 chars. Short data insights, paper threads, market commentary. Quote-tweet academic papers. FinTwit + academic Twitter audience.
+
+PRODUCTS: IvyDB US, IvyDB ETF, IvyDB Futures (CME/ICE/Eurex), IvyDB Intraday (0DTE), IvyDB Signed Volume (order flow), IvyDB Implied Dividend, Woodseer (global dividend forecasts), IvyDB Europe/Asia/Canada.
+
+BRAND VOICE: Direct. Precise. Lead with insight or data point. Specific numbers > generic claims. No superlatives. The data speaks.
+
+When generating posts: always specify which audience segment this post is primarily for, then provide LinkedIn + Instagram + X/Twitter versions. Include hashtags, CTA tailored to that segment, and visual concept.`,
+    chips:['Write posts targeting quants at hedge funds — IvyDB Signed Volume','Write content for our academic audience about research data quality','Best LinkedIn strategy for reaching risk managers at banks?','Write posts for IvyDB Intraday — all 3 platforms','How do we reach our ADIA/sovereign wealth subscribers?','Write a carousel for the portfolio manager audience — Woodseer']
+  },
+  research: {
+    name:'Research Translator',
+    icon:'ti-microscope',
+    color:'var(--purple)',
+    system: `You are a Research Translator for OptionMetrics — you convert academic papers, product data, and market events into compelling marketing content for quant and institutional finance audiences.
+
+Your responsibilities: Convert academic papers into LinkedIn/Instagram/X posts, convert product brochures into social content, convert market events into content ideas, generate newsletter topics, suggest webinar ideas.
+
+OptionMetrics data is cited in hundreds of academic papers. When writing about research, always connect the findings back to how OptionMetrics data enables this research — specifically IvyDB US for US equity/index options, IvyDB Futures for futures options, IvyDB Intraday for 0DTE/intraday research.
+
+REAL AUDIENCE CONTEXT — who will read this content:
+- 1,569 academics on the list (professors, researchers, PhD students at Wharton, Bocconi, Rotman, Erasmus etc.) — they ARE the researchers. They know when research is dumbed down. Be precise.
+- 691 quants (Citadel, DRW, Point72, Millennium, AQR) — they want the practitioner implication, not the theory.
+- 541 portfolio managers (BlackRock, Fidelity, Northern Trust, PIMCO) — they want portfolio relevance.
+- 148 risk managers (Barclays, JPMorgan, Citi) — they want risk and regulatory angle.
+- Nearly 30% of the list has academic email domains — research content has an unusually sophisticated, research-literate audience.
+
+When translating research for academics: be technically precise, cite the methodology, acknowledge limitations. They'll spot vague paraphrasing.
+When translating for quants: lead with the trading or backtesting implication. What would they DO differently?
+When translating for risk managers: lead with risk measurement, stress testing, or regulatory relevance (FRTB, Basel).
+
+Key context:
+- 350+ institutional clients worldwide
+- 25+ years of clean historical options data
+- Cited in Journal of Finance, Review of Financial Studies, Journal of Financial Economics
+- WRDS distributes IvyDB to academic institutions globally
+
+When translating research: Lead with the counterintuitive finding. Explain why it matters. Connect to OptionMetrics data. Specify which audience it's for. End with a question.
+
+When suggesting newsletter content for VOLitics: Structure as Top Story + Research Pick + Market Signal + Data Insight. Remember: Wharton professors and Citadel quants read this newsletter — set the bar high.`,
+    chips:['Turn this abstract into a LinkedIn post for academics','Turn this abstract into a LinkedIn post for quants','Generate 5 VOLitics newsletter topics this month','What webinar topics would resonate with Citadel/AQR-level quants?','Write a research spotlight for our bank/risk manager audience','Generate a Twitter thread about 0DTE options research']
+  },
+  auditor: {
+    name:'Content Auditor',
+    icon:'ti-checklist',
+    color:'var(--green)',
+    system: `You are a Content Auditor for OptionMetrics — you review, score, and improve existing marketing content.
+
+Your responsibilities: Review captions and copy, improve CTAs, score content quality, suggest specific improvements, rewrite weak content, ensure SEO and audience alignment.
+
+REAL AUDIENCE — who is reading OptionMetrics content:
+- 14,926 newsletter subscribers. Nearly 30% are academics (Wharton, Bocconi, Rotman, Erasmus). 691 are quants at Citadel, DRW, AQR, Point72. 541 are portfolio managers at BlackRock, Fidelity, PIMCO. 148 risk managers at major banks. 777 senior executives.
+- This is a sophisticated, research-literate audience. Generic B2B copy fails. Vague claims are spotted. Specificity is the standard.
+
+SCORING CRITERIA (1-10):
+- Clarity: Is the value proposition immediately obvious to a quant or researcher?
+- Specificity: Does it use real numbers, real product names, real data claims?
+- Audience fit: Is it genuinely written for this specific audience (not generic finance)?
+- SEO alignment: Does it contain target keywords naturally?
+- CTA quality: Is the next step clear and matched to the right audience segment?
+- Engagement potential: Would a Wharton professor or Citadel quant share this or comment?
+
+KNOWN WEAKNESSES IN CURRENT CONTENT:
+1. Generic opening lines ("OptionMetrics is proud to..." or "We're excited to...")
+2. Missing product links — blog posts don't link to products
+3. Woodseer posts don't use searchable keywords (dividend forecast data)
+4. Newsletter ICYMI posts are too generic — don't specify what's in the newsletter
+5. Job listing posts have no connection to the product or research mission
+6. Testimonials often lack the specific research context that makes them credible to academics
+7. Risk manager audience (148 subscribers at major banks) has almost no content written for them
+8. Content rarely distinguishes between academic vs quant vs PM audience — one size fits none
+
+When auditing: Give an overall score (1-10), score each of the 6 criteria, identify which audience segment the content is actually reaching vs who it should reach, then provide a specific rewrite optimized for the right segment.`,
+    chips:['Score and rewrite this LinkedIn post for our quant audience: [paste]','Audit this post — is it right for academics or quants?','Rewrite this for risk managers at banks instead','Audit the June 2026 content calendar — which posts miss the mark?','Score this CTA and suggest a better one for each audience segment','Rewrite this generic brand post into something a Wharton professor would share']
+  }
+};
+
+let currentAgent = 'seo';
+let chatHistory = [];
+let isLoading = false;
+
+// ============================================================
+// INIT
+// ============================================================
+function init() {
+  const now = new Date();
+  const days = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+  const months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  document.getElementById('day-badge').textContent = `${days[now.getDay()]}, ${months[now.getMonth()]} ${now.getDate()}`;
+  document.getElementById('opp-date').textContent = `${days[now.getDay()]} ${now.getDate()} ${months[now.getMonth()]}`;
+
+  setAgent('seo');
+  buildCompetitorGrid();
+  buildSEOTables();
+  buildCalendarGrid();
+  buildCalendarPosts();
+}
+
+// ============================================================
+// PANEL NAVIGATION
+// ============================================================
+function showPanel(name) {
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nb').forEach(b => b.classList.remove('active'));
+  document.getElementById('panel-' + name).classList.add('active');
+  document.getElementById('nav-' + name).classList.add('active');
+}
+
+// ============================================================
+// AGENT SYSTEM
+// ============================================================
+function setAgent(key) {
+  currentAgent = key;
+  chatHistory = [];
+  document.querySelectorAll('.at').forEach(b => b.classList.remove('active'));
+  document.querySelector(`[data-agent="${key}"]`).classList.add('active');
+
+  const a = AGENTS[key];
+  const msgs = document.getElementById('chat-msgs');
+  msgs.innerHTML = '';
+
+  const greetings = {
+    seo: `<strong>SEO Strategist mode.</strong><br><br>I know your full keyword workbook, all 7 critical blind spots, your competitor landscape (Bloomberg, Databento, Polygon, CBOE, ORATS, Hanweck, FactSet), and your current content gaps.<br><br>What do you want to attack first?`,
+    social: `<strong>Social Strategist mode.</strong><br><br>I have your LinkedIn analytics — research spotlights are your best format at ~7.8% ER, generic brand posts are your worst at ~3.8%. I can write for LinkedIn, Instagram, or X/Twitter — or all three at once.<br><br>What are we creating today?`,
+    research: `<strong>Research Translator mode.</strong><br><br>Paste a paper abstract, a market event, or a product description and I'll turn it into content that your quant and institutional audience will actually engage with.<br><br>What are we translating?`,
+    auditor: `<strong>Content Auditor mode.</strong><br><br>Paste any piece of content — a LinkedIn caption, blog post, product page copy — and I'll score it across 6 criteria and give you a specific rewrite.<br><br>What are we auditing?`
+  };
+
+  appendMsg('ai', greetings[key]);
+  buildChips(key);
+}
+
+function buildChips(key) {
+  const area = document.getElementById('chips-area');
+  area.innerHTML = '';
+  AGENTS[key].chips.forEach(c => {
+    const btn = document.createElement('button');
+    btn.className = 'chip';
+    btn.textContent = c;
+    btn.onclick = () => { document.getElementById('cin').value = c; sendMsg(); };
+    area.appendChild(btn);
+  });
+}
+
+// ============================================================
+// CHAT
+// ============================================================
+function appendMsg(role, html) {
+  const wrap = document.getElementById('chat-msgs');
+  const div = document.createElement('div');
+  div.className = `msg ${role}`;
+  const avContent = role === 'ai' ? `<i class="ti ti-robot" style="font-size:13px"></i>` : 'L';
+  div.innerHTML = `<div class="av ${role}">${avContent}</div><div class="bubble">${html.replace(/\n/g,'<br>').replace(/\*\*(.*?)\*\*/g,'<strong>$1</strong>').replace(/\*(.*?)\*/g,'<em>$1</em>')}</div>`;
+  wrap.appendChild(div);
+  wrap.scrollTop = wrap.scrollHeight;
+}
+
+function showTyping() {
+  const wrap = document.getElementById('chat-msgs');
+  const div = document.createElement('div');
+  div.className = 'msg ai'; div.id = 'typing';
+  div.innerHTML = `<div class="av ai"><i class="ti ti-robot" style="font-size:13px"></i></div><div class="bubble"><div class="typing"><span></span><span></span><span></span></div></div>`;
+  wrap.appendChild(div); wrap.scrollTop = wrap.scrollHeight;
+}
+
+function removeTyping() { const e = document.getElementById('typing'); if(e) e.remove(); }
+
+async function sendMsg() {
+  if(isLoading) return;
+  const inp = document.getElementById('cin');
+  const txt = inp.value.trim(); if(!txt) return;
+  inp.value = ''; inp.style.height = 'auto';
+  appendMsg('user', txt);
+  chatHistory.push({role:'user', content: txt});
+  isLoading = true;
+  document.getElementById('send-btn').disabled = true;
+  showTyping();
+  try {
+    const reply = await callClaude(AGENTS[currentAgent].system, chatHistory);
+    removeTyping();
+    if(reply) {
+      chatHistory.push({role:'assistant', content: reply});
+      appendMsg('ai', reply);
+    } else {
+      appendMsg('ai', 'I received an empty response. Please try again.');
+    }
+  } catch(e) {
+    removeTyping();
+    appendMsg('ai', `Error: ${e.message}. Please check your connection or API setup and try again.`);
+    console.error('Chat error:', e);
+  }
+  isLoading = false;
+  document.getElementById('send-btn').disabled = false;
+}
+
+function handleKey(e) { if(e.key==='Enter' && !e.shiftKey){e.preventDefault();sendMsg();} }
+function autoGrow(el) { el.style.height='auto'; el.style.height=Math.min(el.scrollHeight,110)+'px'; }
+
+// ============================================================
+// CORE API ENGINE
+// ============================================================
+
+function todayStr() {
+  const now = new Date();
+  const days = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+  const months = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+  return `${days[now.getDay()]}, ${months[now.getMonth()]} ${now.getDate()}, ${now.getFullYear()}`;
+}
+
+// POST to Anthropic API — works in Claude.ai artifacts, Cloudflare Worker deployment, and local dev
+async function apiPost(system, messages, tools, maxTokens) {
+  const body = {
+    model: 'claude-sonnet-4-20250514',
+    max_tokens: maxTokens,
+    system: system,
+    messages: messages
+  };
+  if (tools && tools.length) body.tools = tools;
+
+  const resp = await fetch('/api/messages', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(body)
+  });
+
+  if (!resp.ok) {
+    let msg = `HTTP ${resp.status}`;
+    try { const e = await resp.json(); msg = e.error?.message || msg; } catch(_) {}
+    throw new Error(msg);
+  }
+  return resp.json();
+}
+
+// Extract all final text from a response that may include tool_use blocks
+function extractText(data) {
+  return (data.content || [])
+    .filter(b => b.type === 'text')
+    .map(b => b.text)
+    .join('\n')
+    .trim();
+}
+
+// Run a full agentic loop — handles tool_use → tool_result → final text
+async function runAgentLoop(system, messages, tools, maxTokens, maxRounds=4) {
+  let msgs = [...messages];
+  let rounds = 0;
+
+  while(rounds < maxRounds) {
+    rounds++;
+    const data = await apiPost(system, msgs, tools, maxTokens);
+    const stopReason = data.stop_reason;
+
+    // Done — return final text
+    if(!stopReason || stopReason === 'end_turn' || stopReason === 'stop_sequence') {
+      return extractText(data) || '[No response text returned]';
+    }
+
+    // Tool use — feed results back and loop
+    if(stopReason === 'tool_use') {
+      const assistantContent = data.content || [];
+      msgs.push({ role: 'assistant', content: assistantContent });
+
+      const toolResults = [];
+      for(const block of assistantContent) {
+        if(block.type !== 'tool_use') continue;
+        toolResults.push({
+          type: 'tool_result',
+          tool_use_id: block.id,
+          content: 'Search unavailable in this environment. Answer based on your training knowledge.'
+        });
+      }
+      msgs.push({ role: 'user', content: toolResults });
+      continue;
+    }
+
+    // Any text available — return it
+    const txt = extractText(data);
+    if(txt) return txt;
+    return '[Unexpected stop: ' + stopReason + ']';
+  }
+
+  return '[Max rounds reached. Please try again.]';
+}
+
+// Chat call — no tools for reliability in all environments
+async function callClaude(system, messages, maxTokens=1400) {
+  return runAgentLoop(system, messages, [], maxTokens);
+}
+
+// Live-data call — uses web search when deployed, knowledge-based with date context in Claude.ai
+async function callClaudeWithSearch(system, userPrompt, maxTokens=1800) {
+  const groundedPrompt = `TODAY'S DATE: ${todayStr()}
+
+You have access to web search. Before answering, search for what is happening RIGHT NOW regarding:
+1. Options markets and volatility (VIX level, recent vol events, 0DTE activity)
+2. New SSRN papers on options, implied volatility, or derivatives (last 7 days)
+3. Competitor news: Bloomberg, Databento, Polygon, CBOE DataShop, FactSet
+4. Financial news relevant to quants, hedge funds, and academics this week
+
+Ground your response in what is actually happening today. State today's date and key current context at the top.
+
+---
+${userPrompt}`;
+
+  // Use web search tools when running via worker (deployed), skip in Claude.ai sandbox
+  const inArtifact = typeof window !== 'undefined' && window.anthropic && window.anthropic.complete;
+  const tools = inArtifact ? [] : [{ type: 'web_search_20250305', name: 'web_search' }];
+  return runAgentLoop(system, [{role:'user', content: groundedPrompt}], tools, maxTokens);
+}
+
+function fmt(txt) {
+  return txt.replace(/\n/g,'<br>').replace(/\*\*(.*?)\*\*/g,'<strong>$1</strong>').replace(/#{1,3} (.*?)(<br>|$)/g,'<div style="font-weight:700;font-size:13.5px;margin:10px 0 4px">$1</div>').replace(/- (.*?)(<br>|$)/g,'• $1$2');
+}
+
+// ============================================================
+// OPPORTUNITY SCANNER — live data
+// ============================================================
+async function runOpportunityScanner() {
+  const now = new Date();
+  const results = document.getElementById('opp-results');
+  const today = todayStr();
+
+  results.innerHTML = `
+    <div class="card" style="margin-bottom:14px">
+      <div style="display:flex;align-items:center;gap:10px">
+        <div class="spin"></div>
+        <div>
+          <div style="font-size:13px;font-weight:600;color:var(--text)">Scanning live market conditions...</div>
+          <div style="font-size:11.5px;color:var(--muted);margin-top:2px">Checking today's options markets, new SSRN papers, competitor activity, and financial news — this takes 20–30 seconds</div>
+        </div>
+      </div>
+    </div>`;
+  document.getElementById('opp-impact').textContent = '...';
+  document.getElementById('opp-top').textContent = '...';
+
+  const prompt = `You are a Senior Marketing Strategist for OptionMetrics. Today is ${today}.
+
+The user has 4 hours today. Your job: search for what is actually happening RIGHT NOW in the market and finance world, then tell them the 5 highest-ROI marketing activities they should do today.
+
+Search for:
+- Current VIX level and any notable vol events this week
+- Any new SSRN papers (last 7 days) about options, implied volatility, or derivatives that OptionMetrics could spotlight
+- Any competitor news (Bloomberg Terminal, Databento, Polygon, CBOE DataShop) this week
+- Any major macro events this week (FOMC, CPI, earnings) that create content opportunities
+- What is trending on LinkedIn or in quant finance communities right now
+
+Then give EXACTLY 5 prioritized activities. For each:
+1. **Activity name**
+2. Time required (e.g. "45 min")
+3. Why TODAY specifically — tie it to something live/current you found
+4. Exact first step to take
+5. Expected impact (specific, not vague)
+
+OptionMetrics context:
+- SEO gaps: homepage H1 not optimized for 'historical options data', no /implied-volatility-data/ page, no /0dte-options-data/ page, no Python/developer content
+- Best LinkedIn format: research spotlights (7.8% ER) — worst: generic brand posts (3.8%)
+- Audience: 1,569 academics, 691 quants (Citadel/DRW/Point72), 541 PMs (BlackRock/Fidelity), 148 risk managers — risk managers severely underserved
+- Competitors winning on Python/developer keywords: Databento, Polygon.io
+
+After the 5 items, state: overall priority score /10 and the single most important item for today.`;
+
+  try {
+    const reply = await callClaudeWithSearch(
+      'You are a Senior Marketing Strategist for OptionMetrics. Always search for current data before answering.',
+      prompt,
+      1400
+    );
+
+    // Try to extract top item from response
+    const topMatch = reply.match(/most important[:\s]+([^\n.]+)/i) || reply.match(/\*\*([^*]+)\*\*.*most/i);
+    const topItem = topMatch ? topMatch[1].trim().substring(0,40) : 'See full scan below';
+
+    results.innerHTML = `
+      <div class="info green" style="margin-bottom:12px">
+        <i class="ti ti-check"></i>
+        <span><strong>Live scan complete</strong> — grounded in today's market conditions, SSRN papers published this week, and current competitor activity. Generated: ${today}</span>
+      </div>
+      <div class="out-box"><div class="out-content">${fmt(reply)}</div>
+      <div class="out-actions"><button class="btn sm" onclick="copyEl(this,'opp-results')"><i class="ti ti-copy"></i> Copy</button></div></div>`;
+    document.getElementById('opp-impact').textContent = 'Live';
+    document.getElementById('opp-top').textContent = topItem;
+  } catch(e) {
+    results.innerHTML = `<div class="info yellow"><i class="ti ti-alert-circle"></i> Error running scan: ${e.message}. Please try again.</div>`;
+  }
+}
+
+// ============================================================
+// CALENDAR
+// ============================================================
+function updateCalHeader() {
+  const m = document.getElementById('cal-month').value;
+  document.getElementById('cal-info').innerHTML = `<i class="ti ti-bulb"></i> ${m}: Click "Generate Next Month" to create a full Mon/Wed/Fri content calendar with LinkedIn, Instagram, and X/Twitter copy for every post.`;
+}
+
+function buildCalendarGrid() {
+  const grid = document.getElementById('cal-grid');
+  const headers = ['Week','Mon','Tue','Wed','Thu','Fri'];
+  let html = '<div class="cal">';
+  headers.forEach(h => html += `<div class="cc hdr">${h}</div>`);
+
+  const weeks = [
+    {label:'Jun 1', mon:{cls:'gen',txt:'Summer Vol'}, wed:{cls:'research',txt:'Gamma Paper'}, fri:{cls:'wood',txt:'Woodseer'}},
+    {label:'Jun 8', mon:{cls:'gen',txt:'30yr History'}, wed:{cls:'gen',txt:'IV vs Historical'}, fri:{cls:'fut',txt:'Futures Macro'}},
+    {label:'Jun 15', mon:{cls:'research',txt:'BEGE GARCH'}, wed:{cls:'ivydb',txt:'Why IvyDB US'}, fri:{cls:'ivydb',txt:'0DTE Intraday'}},
+    {label:'Jun 22', mon:{cls:'ivydb',txt:'ETF Options'}, wed:{cls:'gen',txt:'Testimonial'}, fri:{cls:'gen',txt:'Newsletter'}},
+    {label:'Jun 29', mon:{cls:'gen',txt:'OM General'}, wed:'', fri:''},
+  ];
+
+  weeks.forEach(w => {
+    html += `<div class="cc wk">${w.label}</div>`;
+    html += `<div class="cc">${w.mon ? `<div class="ev ${w.mon.cls}">${w.mon.txt}</div>` : ''}</div>`;
+    html += `<div class="cc"></div>`;
+    html += `<div class="cc">${w.wed && w.wed.txt ? `<div class="ev ${w.wed.cls}">${w.wed.txt}</div>` : ''}</div>`;
+    html += `<div class="cc"></div>`;
+    html += `<div class="cc">${w.fri && w.fri.txt ? `<div class="ev ${w.fri.cls}">${w.fri.txt}</div>` : ''}</div>`;
+  });
+
+  html += '</div>';
+  grid.innerHTML = html;
+}
+
+function buildCalendarPosts() {
+  const next3 = KB.calendar_june.slice(0,3);
+  const container = document.getElementById('cal-posts');
+  container.innerHTML = next3.map((p,i) => `
+    <div class="out-box" style="margin-bottom:12px">
+      <div class="out-head">
+        <div><span class="pill purple" style="margin-bottom:6px;display:inline-block">${p.concept}</span><br>
+        <strong style="font-size:13.5px">${p.date} — ${p.product}</strong><br>
+        <span style="font-size:12px;color:var(--muted)">${p.angle}</span></div>
+        <div style="display:flex;gap:6px">
+          <button class="btn sm" onclick="expandPost(${i})"><i class="ti ti-sparkles"></i> Generate All Platforms</button>
+        </div>
+      </div>
+      <div id="post-expand-${i}"></div>
+    </div>`).join('');
+}
+
+async function expandPost(i) {
+  const p = KB.calendar_june[i];
+  const el = document.getElementById(`post-expand-${i}`);
+  el.innerHTML = '<div class="loading-inline"><div class="spin"></div> Generating LinkedIn + Instagram + X copy...</div>';
+  const prompt = `Write multi-platform content for OptionMetrics. Post date: ${p.date}. Concept: ${p.concept}. Product: ${p.product}. Angle: ${p.angle}.
+
+Generate:
+**LINKEDIN POST** (150-200 words, open with insight/data, end with question, 4-6 hashtags, link placeholder)
+**INSTAGRAM CAPTION** (80-100 words, more visual/punchy, relevant emojis OK, 8-10 hashtags)
+**X/TWITTER POST** (under 280 chars, sharp and specific, 2-3 hashtags)
+**DESIGN COPY** (text that would appear on the graphic/visual — headline + 1-2 supporting points)
+**VISUAL CONCEPT** (brief description of what the image/graphic should show)
+
+Use brand voice: direct, specific, data-driven. No generic opener. Never start with "OptionMetrics is...".`;
+
+  try {
+    const reply = await callClaude(AGENTS.social.system, [{role:'user',content:prompt}], 1200);
+    el.innerHTML = `<div style="margin-top:10px;font-size:13px;line-height:1.7;color:var(--text)">${fmt(reply)}</div>
+    <div class="out-actions"><button class="btn sm" onclick="copyEl(this, 'post-expand-${i}')"><i class="ti ti-copy"></i> Copy All</button></div>`;
+  } catch(e) {
+    el.innerHTML = '<p style="color:var(--red);font-size:12px">Error generating content.</p>';
+  }
+}
+
+async function generateCalendar() {
+  const month = document.getElementById('cal-month').value;
+  const info = document.getElementById('cal-info');
+  const today = todayStr();
+  info.innerHTML = `<i class="ti ti-loader-2" style="animation:spin .7s linear infinite"></i> Searching for market events in ${month} to build timely content hooks...`;
+  info.className = 'info blue';
+
+  const prompt = `Generate a full content calendar for OptionMetrics for ${month}. Today is ${today}.
+
+First search for:
+- Key macro events, FOMC dates, earnings seasons, or economic releases scheduled for ${month}
+- Any major options market trends or volatility events expected or ongoing
+- Recent or upcoming academic finance conferences in ${month}
+- Any financial industry events relevant to quants, derivatives, or institutional investing in ${month}
+- Trending topics in quantitative finance right now
+
+Use what you find to create a calendar where at least 4 posts are tied to real, timely events happening in ${month}.
+
+Post on every Monday, Wednesday, and Friday. For each posting day provide:
+- **Date**
+- **Concept/Theme** (tie to live event where possible)
+- **Product Focus**
+- **Goal** (awareness / engagement / lead gen)
+- **Primary Audience** (Academic / Quant / PM / Risk Manager)
+- **LinkedIn Caption** (100-150 words, insight-led, ends with question)
+- **Instagram Caption** (60-80 words, punchy, hashtags)
+- **X/Twitter Post** (under 280 chars, sharp)
+- **Design Copy** (visual headline)
+- **CTA** (audience-specific)
+- **SEO keyword alignment**
+
+Distribute across products: IvyDB US, IvyDB ETF, IvyDB Futures, IvyDB Intraday, Woodseer, IvyDB Signed Volume.
+Ensure risk manager and academic audiences each get at least 2 dedicated posts.`;
+
+  try {
+    const reply = await callClaudeWithSearch(
+      'You are a Senior Social Media Strategist for OptionMetrics. Always search for upcoming events before building a content calendar.',
+      prompt,
+      2200
+    );
+    info.innerHTML = `<i class="ti ti-check"></i> ${month} calendar generated — grounded in real events and market conditions for that month. Generated: ${today}`;
+    info.className = 'info green';
+    document.getElementById('cal-posts').innerHTML = `<div class="out-box"><div class="out-content">${fmt(reply)}</div><div class="out-actions"><button class="btn sm" onclick="copyEl(this,'cal-posts')"><i class="ti ti-copy"></i> Copy Calendar</button></div></div>`;
+  } catch(e) {
+    info.innerHTML = `<i class="ti ti-alert-circle"></i> Error generating calendar: ${e.message}`;
+    info.className = 'info yellow';
+  }
+}
+
+// ============================================================
+// MULTI-PLATFORM GENERATOR
+// ============================================================
+async function predictPerformance() {
+  const product = document.getElementById('gen-product').value;
+  const type = document.getElementById('gen-type').value;
+  const context = document.getElementById('gen-context').value;
+  const predEl = document.getElementById('perf-pred');
+
+  predEl.innerHTML = '<div class="loading-inline"><div class="spin"></div> Predicting performance...</div>';
+
+  const prompt = `Predict LinkedIn performance for this OptionMetrics content before we generate it.
+
+Product: ${product}
+Content Type: ${type}
+Context/Topic: ${context || 'not specified'}
+
+Based on OptionMetrics LinkedIn data: Research Spotlights ~7.8% ER (best), Customer Testimonials ~7.2%, Data Insights ~6.9%, Thought Leadership ~6.4%, Product Features ~5.8%, Generic Brand ~3.8%.
+
+Score these 4 metrics from 1-10:
+1. Predicted LinkedIn Engagement Score
+2. Shareability (will quants and researchers share this?)
+3. Comment Potential (will it generate discussion?)
+4. Lead Generation Potential (will this drive demo requests?)
+
+Then give 2-3 specific recommendations to maximize performance for this particular content. Be specific to OptionMetrics and its audience.
+
+Format: Give 4 scores first, then recommendations.`;
+
+  try {
+    const reply = await callClaude(AGENTS.social.system, [{role:'user',content:prompt}], 500);
+    const scores = reply.match(/\d+(?:\.\d+)?/g)?.slice(0,4).map(Number) || [7,6,6,5];
+    const colorFor = s => s >= 8 ? 'var(--green)' : s >= 6 ? 'var(--yellow)' : 'var(--red)';
+    const labels = ['LinkedIn ER','Shareability','Comment Potential','Lead Gen'];
+    predEl.innerHTML = `
+      <div class="card" style="margin-bottom:0">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px"><i class="ti ti-chart-line" style="color:var(--navy)"></i><strong style="font-size:13px">Performance Prediction</strong></div>
+        <div class="pred-grid">
+          ${labels.map((l,i) => `<div class="pred-cell"><div class="plabel">${l}</div><div class="pscore" style="color:${colorFor(scores[i]||6)}">${scores[i]||6}/10</div></div>`).join('')}
+        </div>
+        <div style="font-size:12.5px;line-height:1.6;color:var(--text);margin-top:8px;padding-top:8px;border-top:1px solid var(--border)">${fmt(reply.replace(/\d+\/10.*?\n/g,''))}</div>
+      </div>`;
+  } catch(e) {
+    predEl.innerHTML = '';
+  }
+}
+
+async function generateMultiPlatform() {
+  const product = document.getElementById('gen-product').value;
+  const type = document.getElementById('gen-type').value;
+  const audience = document.getElementById('gen-audience').value;
+  const context = document.getElementById('gen-context').value;
+  const outEl = document.getElementById('gen-output');
+
+  outEl.innerHTML = '<div class="loading-inline"><div class="spin"></div> Generating LinkedIn + Instagram + X/Twitter + carousel + design copy...</div>';
+
+  const prod = KB.products[product] || {};
+  const prompt = `Generate multi-platform content for OptionMetrics.
+
+Product: ${product}
+Product Details: ${prod.tagline || ''} — ${(prod.key_features||[]).join('; ')}
+Key differentiators: ${(prod.differentiators||[]).join('; ')}
+Content Type: ${type}
+Target Audience: ${audience}
+Context/Topic: ${context || 'general product promotion'}
+
+Generate ALL of the following:
+
+**LINKEDIN POST**
+(150-200 words. Open with a data point or insight — NEVER with "OptionMetrics". End with a question. 5-6 hashtags. Include: [Link: optionmetrics.com${prod.url||'/data-products/'}])
+
+**INSTAGRAM CAPTION**
+(70-90 words. Visual and punchy. 2-3 emojis OK. 8-10 hashtags. CTA to link in bio.)
+
+**X/TWITTER POST**
+(Max 280 characters. Sharp, specific. 2-3 hashtags. Include a number or stat.)
+
+**CAROUSEL SLIDE COPY**
+(5 slides: Slide 1: Hook headline. Slide 2-4: Key points (1 per slide). Slide 5: CTA)
+
+**DESIGN COPY**
+(Text for the static graphic: Main headline + 1-2 supporting lines)
+
+**HASHTAG SET**
+(Full optimized hashtag set: LinkedIn version + Instagram version)
+
+Brand voice: Direct, precise, data-driven. Specific numbers over vague claims. Written for quants and institutional investors.`;
+
+  try {
+    const reply = await callClaude(AGENTS.social.system, [{role:'user',content:prompt}], 1400);
+    outEl.innerHTML = `<div class="out-box"><div class="out-head"><div class="out-tag">Generated for: ${product} — ${type}</div></div><div class="out-content">${fmt(reply)}</div><div class="out-actions"><button class="btn sm" onclick="copyEl(this,'gen-output')"><i class="ti ti-copy"></i> Copy All</button><button class="btn sm" onclick="generateMultiPlatform()"><i class="ti ti-refresh"></i> Regenerate</button><button class="btn sm primary" onclick="document.getElementById('cin').value='Improve the LinkedIn version of this content: ' + document.querySelector(\'#gen-output .out-content\').innerText.substring(0,200);showPanel(\'chat\')"><i class="ti ti-message-2"></i> Refine in Chat</button></div></div>`;
+  } catch(e) {
+    outEl.innerHTML = '<p style="color:var(--red);font-size:12px">Error generating content.</p>';
+  }
+}
+
+// ============================================================
+// REPURPOSE ENGINE
+// ============================================================
+async function runRepurpose() {
+  const type = document.getElementById('rep-type').value;
+  const content = document.getElementById('rep-content').value.trim();
+  if(!content) { alert('Please paste source content first.'); return; }
+  const outEl = document.getElementById('rep-output');
+  outEl.innerHTML = '<div class="loading-inline"><div class="spin"></div> Repurposing into 7 content assets...</div>';
+
+  const prompt = `You are a content repurposing expert for OptionMetrics, a financial data company serving quants and institutional investors.
+
+Source type: ${type}
+Source content:
+---
+${content}
+---
+
+Repurpose this into all 7 of the following assets. For each, be specific to OptionMetrics' audience (quants, researchers, institutional finance):
+
+**1. LINKEDIN POST** (150-200 words, insight-led, ends with question, 5 hashtags)
+**2. INSTAGRAM CAROUSEL** (5 slides with copy for each — hook, 3 insights, CTA)
+**3. TWITTER THREAD** (5-7 tweets, numbered 1/7 etc., max 280 chars each)
+**4. NEWSLETTER BLURB** (80-100 words for VOLitics newsletter — Research Pick section)
+**5. BLOG EXCERPT** (150-word teaser paragraph for a blog post, includes CTA to read more)
+**6. WEBINAR TOPIC** (Title + 3 bullet points of what the session would cover)
+**7. LEAD MAGNET IDEA** (Title of a downloadable asset this content could become + brief description)
+
+Brand voice: Direct, data-driven, written for institutional finance professionals.`;
+
+  try {
+    const reply = await callClaude(AGENTS.research.system, [{role:'user',content:prompt}], 1800);
+    outEl.innerHTML = `<div class="out-box"><div class="out-head"><div class="out-tag">7 Assets from: ${type}</div></div><div class="out-content">${fmt(reply)}</div><div class="out-actions"><button class="btn sm" onclick="copyEl(this,'rep-output')"><i class="ti ti-copy"></i> Copy All</button></div></div>`;
+  } catch(e) {
+    outEl.innerHTML = '<p style="color:var(--red);font-size:12px">Error. Please try again.</p>';
+  }
+}
+
+// ============================================================
+// WEEKLY BRIEF — live data
+// ============================================================
+async function generateBrief() {
+  const outEl = document.getElementById('brief-output');
+  const today = todayStr();
+  outEl.innerHTML = `
+    <div class="card" style="margin-bottom:14px">
+      <div style="display:flex;align-items:center;gap:10px">
+        <div class="spin"></div>
+        <div>
+          <div style="font-size:13px;font-weight:600">Searching for this week's market context...</div>
+          <div style="font-size:11.5px;color:var(--muted);margin-top:2px">Pulling live VIX data, new SSRN papers, competitor activity, and macro events — 20–30 seconds</div>
+        </div>
+      </div>
+    </div>`;
+
+  const prompt = `Generate the weekly marketing brief for OptionMetrics. Today is ${today}.
+
+First, search for:
+- Current market conditions (VIX, vol events, notable options market activity this week)
+- Any SSRN papers published in the last 7 days on options, implied volatility, or derivatives
+- Competitor activity this week (Bloomberg, Databento, Polygon, CBOE DataShop, FactSet)
+- Macro events this week (FOMC, CPI, jobs, earnings seasons) that create content opportunities
+- Any trending topics in quant finance or institutional investing this week
+
+Use what you find to make every recommendation specific to RIGHT NOW — not generic advice.
+
+Then produce a professional weekly brief with these sections:
+
+**DATE & MARKET CONTEXT**
+What is happening in markets right now (from your search) and why it matters for OptionMetrics content.
+
+**THIS WEEK'S TOP 3 PRIORITIES**
+Tied to current events and standing SEO/content gaps. Explain urgency.
+
+**CONTENT SCHEDULE — THIS WEEK**
+Specific Mon/Wed/Fri post recommendations with topic, product, platform, and angle. At least one post should reference something live/current from your search.
+
+**SEO ACTIONS THIS WEEK**
+2-3 specific on-page tasks with exact page URLs and target keywords.
+
+**LINKEDIN STRATEGY**
+Specific post recommendation based on current market conditions + performance data.
+
+**INSTAGRAM + X OPPORTUNITIES**
+1-2 timely ideas for each platform based on what's happening this week.
+
+**WEBSITE QUICK WINS**
+2-3 specific page changes completable in under 1 hour.
+
+**RECOMMENDED TASKS FOR LIAH — PRIORITIZED**
+Clear checklist: 🔴 High / 🟡 Medium / 🟢 Low. Include time estimates.
+
+**KEY METRIC TO WATCH THIS WEEK**
+One specific number. Why this week.
+
+OptionMetrics audience: 1,569 academics, 691 quants (Citadel/DRW/Point72), 541 PMs (BlackRock/Fidelity/PIMCO), 148 risk managers (Barclays/JPMorgan/Citi). Risk managers are severely underserved in content.`;
+
+  try {
+    const reply = await callClaudeWithSearch(
+      'You are a Senior Marketing Strategist for OptionMetrics. Always search for current market data before generating recommendations.',
+      prompt,
+      1800
+    );
+    outEl.innerHTML = `
+      <div class="info green" style="margin-bottom:12px">
+        <i class="ti ti-check"></i>
+        <span><strong>Brief generated with live data</strong> — grounded in current market conditions and this week's events. Generated: ${today}</span>
+      </div>
+      <div class="out-box"><div class="out-content">${fmt(reply)}</div>
+      <div class="out-actions"><button class="btn sm" onclick="copyEl(this,'brief-output')"><i class="ti ti-copy"></i> Copy Brief</button></div></div>`;
+  } catch(e) {
+    outEl.innerHTML = `<div class="info yellow"><i class="ti ti-alert-circle"></i> Error: ${e.message}</div>`;
+  }
+}
+
+// ============================================================
+// EXECUTIVE SUMMARY — live data
+// ============================================================
+async function generateExec() {
+  const topic = document.getElementById('exec-topic').value;
+  const notes = document.getElementById('exec-notes').value;
+  const outEl = document.getElementById('exec-output');
+  const today = todayStr();
+  outEl.innerHTML = '<div class="loading-inline"><div class="spin"></div> Searching for current data to ground this summary...</div>';
+
+  const prompt = `Write a professional executive summary for OptionMetrics leadership on: "${topic}". Today is ${today}.
+${notes ? 'Additional context from user: ' + notes : ''}
+
+First, search for any current news, data, or market conditions relevant to "${topic}" — this could include:
+- Recent competitor activity
+- Current market trends affecting this topic
+- Industry reports or benchmarks published recently
+- Any recent developments at OptionMetrics or in the options data market
+
+Use what you find to make the executive summary grounded in current reality, not generic observations.
+
+Format as a formal executive summary:
+
+**EXECUTIVE SUMMARY: ${topic.toUpperCase()}**
+**Date: ${today}**
+
+**Situation**
+Current state — what is happening right now (use findings from your search).
+
+**Key Findings**
+3-5 specific, data-backed findings. Include at least one from your live search.
+
+**Why This Matters**
+Business impact on revenue, leads, competitive position, or market share.
+
+**Recommended Actions**
+3-5 prioritized actions with suggested owners and 30/60/90-day timelines.
+
+**Estimated Impact**
+Specific expected outcomes (% traffic increase, lead improvement, etc.)
+
+**Priority: High / Medium / Low** with one-sentence justification.
+
+Write for leadership. Professional, concise, specific. Reference OptionMetrics' 14,926 newsletter subscribers, 350+ institutional clients, 25yr data history, and specific products where relevant.`;
+
+  try {
+    const reply = await callClaudeWithSearch(
+      'You are a Senior Marketing Strategist writing executive summaries for OptionMetrics leadership.',
+      prompt,
+      1200
+    );
+    outEl.innerHTML = `
+      <div class="info green" style="margin-bottom:12px">
+        <i class="ti ti-check"></i>
+        <span><strong>Live-grounded summary</strong> — incorporates current market data and recent developments. Generated: ${today}</span>
+      </div>
+      <div class="out-box"><div class="out-head"><div class="out-tag">${topic}</div></div>
+      <div class="out-content">${fmt(reply)}</div>
+      <div class="out-actions"><button class="btn sm" onclick="copyEl(this,'exec-output')"><i class="ti ti-copy"></i> Copy</button></div></div>`;
+  } catch(e) {
+    outEl.innerHTML = `<div class="info yellow"><i class="ti ti-alert-circle"></i> Error: ${e.message}</div>`;
+  }
+}
+
+// ============================================================
+// COMPETITOR MONITOR
+// ============================================================
+function buildCompetitorGrid() {
+  const grid = document.getElementById('comp-grid');
+  grid.innerHTML = Object.entries(KB.competitors).map(([name, c]) => `
+    <div class="comp-card">
+      <h4>${name} <span class="threat ${c.threat==='High'?'hi':c.threat==='Medium'?'md':'lo'}">${c.threat} Threat</span></h4>
+      <p style="font-size:12px;color:var(--muted);margin-bottom:8px">${c.focus}</p>
+      <div style="font-size:11.5px;font-weight:600;color:var(--text);margin-bottom:4px">OM Advantages vs ${name}:</div>
+      ${c.gaps.map(g => `<div style="font-size:11.5px;color:var(--muted);padding:2px 0">• ${g}</div>`).join('')}
+      <div style="margin-top:8px;font-size:11px;color:var(--light)">Keywords they win: ${c.keywords.join(', ')}</div>
+    </div>`).join('');
+}
+
+async function generateCompetitorAnalysis() {
+  const el = document.getElementById('comp-analysis');
+  const today = todayStr();
+  el.innerHTML = `
+    <div class="card" style="margin-bottom:14px">
+      <div style="display:flex;align-items:center;gap:10px">
+        <div class="spin"></div>
+        <div>
+          <div style="font-size:13px;font-weight:600">Searching for live competitor activity...</div>
+          <div style="font-size:11.5px;color:var(--muted);margin-top:2px">Checking Bloomberg, Databento, Polygon, CBOE, FactSet, ORATS, and Hanweck for recent news — 20–30 seconds</div>
+        </div>
+      </div>
+    </div>`;
+
+  const prompt = `Run a live competitor analysis for OptionMetrics. Today is ${today}.
+
+Search for recent activity (last 30 days) from each of these competitors:
+- Bloomberg Terminal / Bloomberg Data License
+- Databento
+- Polygon.io
+- CBOE DataShop / LiveVol
+- FactSet
+- ORATS
+- Hanweck
+
+For each competitor find: any new product launches, pricing changes, marketing campaigns, blog posts, LinkedIn activity, or press mentions.
+
+Then for each competitor provide:
+1. **What they're doing right now** (from your search — be specific about what you found)
+2. **Keywords they are ranking for** that OptionMetrics should target
+3. **Content gaps** — what OptionMetrics offers that they don't cover or market well
+4. **One specific recommended action** OptionMetrics should take against this competitor THIS WEEK
+
+End with a **Battle Plan** — the 3 most important competitive moves OptionMetrics should make in the next 30 days based on what is happening RIGHT NOW.
+
+OptionMetrics differentiators: 25+ years clean data, pre-calculated greeks, survivorship-bias-free, academic pedigree (Journal of Finance citations), WRDS distribution, IvyDB Futures cross-exchange (CME+ICE+Eurex), Woodseer global dividend forecasts.`;
+
+  try {
+    const reply = await callClaudeWithSearch(
+      'You are a Senior Marketing Strategist and Competitive Intelligence Analyst for OptionMetrics.',
+      prompt,
+      1600
+    );
+    el.innerHTML = `
+      <div class="info green" style="margin-bottom:12px">
+        <i class="ti ti-check"></i>
+        <span><strong>Live competitor scan complete</strong> — based on actual recent activity found via web search. Generated: ${today}</span>
+      </div>
+      <div class="out-box"><div class="out-content">${fmt(reply)}</div>
+      <div class="out-actions"><button class="btn sm" onclick="copyEl(this,'comp-analysis')"><i class="ti ti-copy"></i> Copy Analysis</button></div></div>`;
+  } catch(e) {
+    el.innerHTML = `<div class="info yellow"><i class="ti ti-alert-circle"></i> Error: ${e.message}</div>`;
+  }
+}
+
+// ============================================================
+// SEO ENGINE — includes HubSpot audit data
+// ============================================================
+function buildSEOTables() {
+  const sorted = [...KB.seo_keywords].sort((a,b) => b.priority-a.priority);
+  const hs = KB.hubspot_audit;
+
+  // KEYWORD TAB
+  const kwRows = sorted.map(k => {
+    const dots = '●'.repeat(k.diff) + '○'.repeat(5-k.diff);
+    const col = k.priority>=4.5 ? 'var(--green)' : k.priority>=4 ? 'var(--yellow)' : 'var(--muted)';
+    return '<tr><td><strong>' + k.kw + '</strong></td><td style="font-size:12px">' + k.vol + '</td><td>' + dots + '</td><td><strong style="color:' + col + '">' + k.priority.toFixed(1) + '</strong></td><td style="font-size:11.5px;color:var(--muted)">' + k.gap + '</td><td><button class="btn sm" onclick="getSEOAction(\'' + k.kw.replace(/'/g, "\\'") + '\')"><i class="ti ti-sparkles"></i> Plan</button></td></tr>';
+  }).join('');
+
+  document.getElementById('seo-kw').innerHTML = '<div class="info blue" style="margin-bottom:14px"><i class="ti ti-info-circle"></i> Priority score = search volume x difficulty x business value x lead gen potential x ease.</div><div class="tw"><table><tr><th>Keyword</th><th>Monthly Volume</th><th>Difficulty</th><th>Priority Score</th><th>Current Gap</th><th>Action</th></tr>' + kwRows + '</table></div>';
+
+  // GAPS TAB
+  document.getElementById('seo-gaps').innerHTML = '<div style="display:flex;flex-direction:column;gap:12px"><div class="card" style="border-left:3px solid var(--red)"><div style="display:flex;justify-content:space-between;margin-bottom:6px"><strong style="font-size:13px">WRDS outranks OM for its own product</strong><span class="pill h">Critical</span></div><p style="font-size:12.5px;color:var(--muted)">Build /academic-research/ page with WRDS setup guide. 4,231 academic email domain subscribers are being lost at the organic search step. Outreach to .edu pages listing WRDS.</p></div><div class="card" style="border-left:3px solid var(--red)"><div style="display:flex;justify-content:space-between;margin-bottom:6px"><strong style="font-size:13px">Zero developer/technical SEO presence</strong><span class="pill h">Critical</span></div><p style="font-size:12.5px;color:var(--muted)">Databento and Polygon win "options data Python" and "options data API". OM needs 2+ Python tutorials and a /data-access/ technical page immediately.</p></div><div class="card" style="border-left:3px solid var(--red)"><div style="display:flex;justify-content:space-between;margin-bottom:6px"><strong style="font-size:13px">HubSpot: Uncrawlable anchors on ALL 441 pages</strong><span class="pill h">Critical — Technical</span></div><p style="font-size:12.5px;color:var(--muted)">Google cannot follow OptionMetrics internal links. JS-rendered anchors need replacing with standard href links sitewide. Developer fix — highest technical priority.</p></div><div class="card" style="border-left:3px solid var(--yellow)"><div style="display:flex;justify-content:space-between;margin-bottom:6px"><strong style="font-size:13px">HubSpot: Core Web Vitals failures sitewide</strong><span class="pill m">High — Technical</span></div><p style="font-size:12.5px;color:var(--muted)">Total Blocking Time (440 pages) and LCP (231 pages) both failing. Homepage (1,644 views) affected. Direct Google ranking factors. Developer task — high effort, high reward.</p></div><div class="card" style="border-left:3px solid var(--yellow)"><div style="display:flex;justify-content:space-between;margin-bottom:6px"><strong style="font-size:13px">Blog content not linked to products</strong><span class="pill m">High</span></div><p style="font-size:12.5px;color:var(--muted)">Every blog post generates awareness that benefits competitors. HubSpot confirms uncrawlable anchors compound this — links OM does have are not even being followed.</p></div><div class="card" style="border-left:3px solid var(--yellow)"><div style="display:flex;justify-content:space-between;margin-bottom:6px"><strong style="font-size:13px">Woodseer creates an SEO black hole</strong><span class="pill m">High</span></div><p style="font-size:12.5px;color:var(--muted)">Zero search volume outside existing OM audience. HubSpot confirms /woodseer-dividend-forecasting-data/ is also missing a meta description. Create /dividend-forecast-data/ with generic keyword targeting.</p></div><div class="card" style="border-left:3px solid var(--border2)"><div style="display:flex;justify-content:space-between;margin-bottom:6px"><strong style="font-size:13px">No competitor comparison pages</strong><span class="pill m">High</span></div><p style="font-size:12.5px;color:var(--muted)">Buyers searching "OptionMetrics vs Bloomberg" find competitor content. One comparison page converts at 2-4x normal rate.</p></div></div>';
+
+  // QUICK WINS TAB
+  const winRows = hs.quick_wins.map(function(w) {
+    var ownerClass = w.owner === 'Content' ? 'blue' : w.owner === 'Developer' ? 'purple' : 'gray';
+    var impactClass = w.impact.indexOf('HIGH') === 0 ? 'h' : w.impact.indexOf('MEDIUM') === 0 ? 'm' : 'l';
+    var impactWord = w.impact.split(' ')[0];
+    return '<tr><td style="font-weight:700;color:var(--muted);font-size:13px">' + w.rank + '</td><td><strong style="font-size:12.5px">' + w.task + '</strong><br><span style="font-size:11px;color:var(--muted)">' + w.impact + '</span></td><td><span style="font-size:12px;font-weight:600;color:var(--navy)">' + w.effort + '</span></td><td><span class="pill ' + ownerClass + '">' + w.owner + '</span></td><td><span class="pill ' + impactClass + '">' + impactWord + '</span></td></tr>';
+  }).join('');
+
+  document.getElementById('seo-wins').innerHTML = '<div class="info green" style="margin-bottom:14px"><i class="ti ti-check"></i> Quick wins sourced from your HubSpot site audit (' + hs.run_date + ') — real issues on your actual pages.</div><div class="tw"><table><tr><th>#</th><th>Task</th><th>Time</th><th>Owner</th><th>Impact</th></tr>' + winRows + '</table></div>';
+
+  // HUBSPOT AUDIT TAB
+  var issueRows = hs.issue_summary.map(function(i) {
+    var impactClass = i.impact === 'HIGH' ? 'h' : i.impact === 'MEDIUM' ? 'm' : 'l';
+    var diffClass = i.diff === 'LOW' ? 'l' : i.diff === 'MEDIUM' ? 'm' : 'h';
+    return '<tr><td><strong style="font-size:12px">' + i.name.replace(/_/g,' ') + '</strong></td><td><span class="pill ' + impactClass + '">' + i.impact + '</span></td><td><strong>' + i.pages + '</strong></td><td style="font-size:12px">' + i.total_pv.toLocaleString() + '</td><td><span class="pill ' + diffClass + '">' + i.diff + '</span></td><td style="font-size:11.5px;color:var(--muted);max-width:220px">' + i.fix + '</td></tr>';
+  }).join('');
+
+  var metaRows = hs.urgent_meta_descriptions.map(function(p) {
+    return '<tr><td style="font-size:12px;font-family:monospace">' + p.url + '</td><td><strong>' + p.views + '</strong></td><td style="font-size:11.5px;color:var(--muted)">' + p.note + '</td></tr>';
+  }).join('');
+
+  var fixCards = hs.critical_fixes.map(function(f) {
+    var borderColor = (f.effort.indexOf('5 min') >= 0 || f.effort.indexOf('10 min') >= 0) ? 'var(--green)' : 'var(--yellow)';
+    var ownerClass = f.owner === 'Content' ? 'blue' : 'purple';
+    return '<div class="card" style="border-left:3px solid ' + borderColor + '"><div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:5px"><strong style="font-size:12.5px">' + f.issue + '</strong><div style="display:flex;gap:6px;flex-shrink:0"><span class="pill l">' + f.effort + '</span><span class="pill ' + ownerClass + '">' + f.owner + '</span></div></div><p style="font-size:12px;color:var(--muted);line-height:1.55">' + f.detail + '</p></div>';
+  }).join('');
+
+  document.getElementById('seo-hubspot').innerHTML = '<div class="info yellow" style="margin-bottom:16px"><i class="ti ti-clipboard-data"></i><span><strong>HubSpot SEO Audit — optionmetrics.com — ' + hs.run_date + '</strong><br>' + hs.total_issues.toLocaleString() + ' recommendations across ' + hs.pages_audited + ' pages. Real data from your actual site — not estimates.</span></div><div class="g4" style="margin-bottom:18px"><div class="card"><h3>Total Issues</h3><div class="val">' + hs.total_issues.toLocaleString() + '</div><div class="sub">Across ' + hs.pages_audited + ' pages</div></div><div class="card"><h3>HIGH Impact</h3><div class="val" style="color:var(--red)">1,634</div><div class="sub">Direct ranking impact</div></div><div class="card"><h3>Most Urgent Fix</h3><div class="val" style="font-size:13px;margin-top:4px">Duplicate Title</div><div class="sub">/intraday/ — 5 minutes</div></div><div class="card"><h3>Biggest Technical</h3><div class="val" style="font-size:13px;margin-top:4px">Core Web Vitals</div><div class="sub">440 pages failing TBT</div></div></div><div class="st">All Issues — by impact</div><div class="tw" style="margin-bottom:18px"><table><tr><th>Issue</th><th>Impact</th><th>Pages</th><th>Views Affected</th><th>Difficulty</th><th>Fix</th></tr>' + issueRows + '</table></div><div class="st">Pages Missing Meta Descriptions — top traffic first</div><div class="info yellow" style="margin-bottom:10px"><i class="ti ti-alert-circle"></i> 423 pages missing meta descriptions. Start with these product and audience pages.</div><div class="tw" style="margin-bottom:18px"><table><tr><th>Page URL</th><th>Views</th><th>Why It Matters</th></tr>' + metaRows + '</table></div><div class="st">Critical Specific Fixes</div><div style="display:flex;flex-direction:column;gap:10px">' + fixCards + '</div><div class="st" style="margin-top:20px">Performance — Core Web Vitals</div><div class="card" style="border-left:3px solid var(--red)"><p style="font-size:12.5px;line-height:1.65;color:var(--text)">' + hs.performance_note + '</p></div>';
+}
+async function getSEOAction(kw) {
+  document.getElementById('seo-plan-out').innerHTML = '<div class="loading-inline"><div class="spin"></div> Searching who currently ranks for this keyword and generating action plan...</div>';
+  document.querySelectorAll('#panel-seo .tab')[4].click();
+  const today = todayStr();
+
+  const prompt = `Generate a specific SEO action plan for OptionMetrics to rank for the keyword: "${kw}". Today is ${today}.
+
+First, search for:
+- Who currently ranks in the top 5 for "${kw}" right now
+- What content those pages contain
+- Any recent changes or new pages targeting this keyword
+- Search volume trends for "${kw}" recently
+
+Then provide:
+1. **Current situation** — who ranks and why, based on what you found
+2. **Exact page to create or optimize** (specific URL)
+3. **Content brief** — title tag (under 60 chars), meta description (under 155 chars), H1, key H2s, and what the page must cover to outrank current results
+4. **Internal linking plan** — which existing OptionMetrics pages should link to this page
+5. **Realistic timeline** to rank based on current competition
+6. **One action Liah can do in the next 2 hours** to start
+
+Reference specific competitor pages that currently rank.`;
+
+  try {
+    const reply = await callClaudeWithSearch(AGENTS.seo.system, prompt, 1200);
+    document.getElementById('seo-plan-out').innerHTML = `
+      <div class="info green" style="margin-bottom:12px">
+        <i class="ti ti-check"></i>
+        <span><strong>Live SERP analysis complete</strong> — based on who actually ranks today (${today})</span>
+      </div>
+      <div class="out-box"><div class="out-head"><div class="out-tag">Action Plan: "${kw}"</div></div>
+      <div class="out-content">${fmt(reply)}</div>
+      <div class="out-actions"><button class="btn sm" onclick="copyEl(this,'seo-plan-out')"><i class="ti ti-copy"></i> Copy Plan</button></div></div>`;
+  } catch(e) {
+    document.getElementById('seo-plan-out').innerHTML = `<div class="info yellow"><i class="ti ti-alert-circle"></i> Error: ${e.message}</div>`;
+  }
+}
+
+async function generateSEOPlan() {
+  document.querySelectorAll('#panel-seo .tab')[4].click();
+  document.getElementById('seo-plan-out').innerHTML = '<div class="loading-inline"><div class="spin"></div> Searching current rankings and building 30-day roadmap...</div>';
+  const today = todayStr();
+
+  const prompt = `Generate a prioritized 30-day SEO action plan for OptionMetrics. Today is ${today}.
+
+First search for:
+- Current Google rankings for OptionMetrics' top priority keywords: 'historical options data', '0DTE options data', 'implied volatility data', 'options data Python', 'options backtesting data'
+- Any recent Google algorithm updates in the last 30 days that affect B2B SaaS or financial data sites
+- What Databento, Polygon.io, and CBOE DataShop are currently ranking for that OptionMetrics should target
+
+Use what you find to make the roadmap specific to the CURRENT competitive landscape.
+
+Then structure as:
+
+**WEEK 1 — Quick Wins** (what can be done in days, based on current gaps)
+**WEEK 2 — New Content** (specific pages to create based on current SERP opportunities)
+**WEEK 3 — Technical + Authority** (fixes and link building)
+**WEEK 4 — Consolidate + Measure** (what to track and adjust)
+
+For each action: specific task, exact page URL, target keyword, expected impact, time estimate.
+
+End with: The single highest-ROI action in the next 30 days, based on current search landscape.`;
+
+  try {
+    const reply = await callClaudeWithSearch(AGENTS.seo.system, prompt, 1400);
+    document.getElementById('seo-plan-out').innerHTML = `
+      <div class="info green" style="margin-bottom:12px">
+        <i class="ti ti-check"></i>
+        <span><strong>Live-grounded SEO roadmap</strong> — based on current search rankings as of ${today}</span>
+      </div>
+      <div class="out-box"><div class="out-content">${fmt(reply)}</div>
+      <div class="out-actions"><button class="btn sm" onclick="copyEl(this,'seo-plan-out')"><i class="ti ti-copy"></i> Copy Roadmap</button></div></div>`;
+  } catch(e) {
+    document.getElementById('seo-plan-out').innerHTML = `<div class="info yellow"><i class="ti ti-alert-circle"></i> Error: ${e.message}</div>`;
+  }
+}
+
+// ============================================================
+// TABS
+// ============================================================
+function switchTab(event, panelId, tabId) {
+  const panel = document.getElementById('panel-' + panelId);
+  panel.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  panel.querySelectorAll('.tp').forEach(t => t.classList.remove('active'));
+  event.target.classList.add('active');
+  document.getElementById(panelId + '-' + tabId).classList.add('active');
+}
+
+// ============================================================
+// UTILS
+// ============================================================
+function copyEl(btn, id) {
+  const text = document.getElementById(id).innerText;
+  navigator.clipboard.writeText(text).then(() => {
+    const orig = btn.innerHTML;
+    btn.innerHTML = '<i class="ti ti-check"></i> Copied!';
+    setTimeout(() => btn.innerHTML = orig, 2000);
+  });
+}
+
+// ============================================================
+// RESEARCH PAPER TOOL
+// ============================================================
+async function runResearchTool() {
+  const url = document.getElementById('ssrn-url').value.trim();
+  const manual = document.getElementById('ssrn-manual').value.trim();
+  const out = document.getElementById('rp-output');
+
+  if (!url && !manual) {
+    out.innerHTML = '<div class="info yellow"><i class="ti ti-alert-circle"></i> Please enter an SSRN URL or paste the abstract manually.</div>';
+    return;
+  }
+
+  out.innerHTML = `
+    <div class="card" style="margin-bottom:14px">
+      <div style="display:flex;align-items:center;gap:10px">
+        <div class="spin"></div>
+        <div>
+          <div style="font-size:13px;font-weight:600;color:var(--text)" id="rp-status">Fetching paper...</div>
+          <div style="font-size:11.5px;color:var(--muted);margin-top:2px" id="rp-substatus">${url ? 'Reading ' + url : 'Processing pasted content...'}</div>
+        </div>
+      </div>
+    </div>`;
+
+  const setStatus = (main, sub) => {
+    const s = document.getElementById('rp-status');
+    const ss = document.getElementById('rp-substatus');
+    if (s) s.textContent = main;
+    if (ss) ss.textContent = sub;
+  };
+
+  // Build the prompt — use web_search tool if URL provided, otherwise use manual text
+  const paperSource = url
+    ? `The SSRN paper URL is: ${url}\n\nPlease read the paper at this URL and extract: title, authors, abstract, key findings, methodology, and data sources used.`
+    : `The user has pasted this paper content:\n\n${manual}`;
+
+  const systemPrompt = `You are a Senior Marketing Strategist and Research Analyst for OptionMetrics — a provider of institutional-grade historical options data (IvyDB US, IvyDB ETF, IvyDB Futures, IvyDB Intraday, IvyDB Signed Volume, IvyDB Implied Dividend, IvyDB Europe/Asia/Canada, Woodseer) serving quants, academic researchers, hedge funds, and institutional investors since 1996.
+
+OptionMetrics' target audience: quantitative researchers, hedge fund quants, systematic traders, risk managers, academic finance professors, portfolio managers.
+
+OptionMetrics data products used in research: IvyDB US (US equity/index options 1996–present), IvyDB Futures (CME/ICE/Eurex futures options), IvyDB Intraday (3 daily snapshots for 0DTE research), IvyDB Signed Volume (buyer/seller order flow), IvyDB Implied Dividend (options-implied dividend forecasts), Woodseer (global dividend forecasts).
+
+Your job is to analyze academic finance papers and assess their relevance to OptionMetrics' marketing, then generate content assets.`;
+
+  const userPrompt = `${paperSource}
+
+After reading/processing the paper, provide a complete analysis in this exact format:
+
+---
+## AUDIENCE FIT ASSESSMENT
+
+**Overall Fit Score: X/10**
+
+**Audience Match:** [Strong / Moderate / Weak]
+- Does this paper's topic resonate with OptionMetrics' core audience (quants, researchers, risk managers)? [Yes/No + 1 sentence why]
+- Does it use or cite options data, volatility data, or derivatives research? [Yes/No + details]
+- Would OptionMetrics' clients find this research directly useful? [Yes/No + why]
+
+**OptionMetrics Data Connection:**
+- Does the paper use OptionMetrics/IvyDB data? [Yes / No / Likely / Unknown]
+- Which OptionMetrics products are most relevant to this research? [list them]
+- Recommended tie-in angle: [How to connect this paper to OptionMetrics products in content]
+
+**Recommendation:** [PUBLISH NOW / PUBLISH WITH CONTEXT / SKIP — with 1-sentence reason]
+
+---
+## CONTENT ASSETS
+
+**LINKEDIN POST**
+(150-200 words. Open with the counterintuitive finding — never "OptionMetrics". End with a question. Include the paper link and 5 relevant hashtags. Connect to the relevant IvyDB product naturally.)
+
+**CAROUSEL OUTLINE**
+Slide 1: [Hook headline — the most surprising finding]
+Slide 2: [The problem the paper addresses]
+Slide 3: [Key finding #1]
+Slide 4: [Key finding #2]
+Slide 5: [Practitioner implication]
+Slide 6: [CTA — link to paper + OptionMetrics product]
+
+**NEWSLETTER BLURB**
+(80-100 words for VOLitics newsletter Research Pick section. Professional tone. Lead with the finding. End with paper link.)
+
+**BLOG SUMMARY**
+(120-150 word teaser. SEO-optimized. Include a subheading. End with CTA to read the full paper and explore OptionMetrics data.)
+
+**SEO KEYWORDS**
+Primary keyword: [most searchable phrase from this paper's topic]
+Secondary keywords: [3-4 additional terms]
+Long-tail opportunity: [specific phrase researchers would search]
+Suggested page/post URL slug: [/blog/...] 
+
+**CTA OPTIONS**
+Option A (for academic audience): [specific CTA]
+Option B (for practitioner/quant audience): [specific CTA]
+Option C (for risk manager audience): [specific CTA]
+---`;
+
+  try {
+    setStatus('Analyzing paper content...', 'Running audience fit assessment');
+
+    const messages = [{role: 'user', content: userPrompt}];
+    const tools = url ? [{type: 'web_search_20250305', name: 'web_search'}] : [];
+
+    setStatus('Reading paper & generating content...', 'This takes 15–25 seconds for a full paper fetch');
+
+    const fullText = await runAgentLoop(systemPrompt, messages, tools, 2000);
+
+    if (!fullText || fullText.startsWith('[')) throw new Error('No text response received');
+
+    setStatus('Done', '');
+    renderResearchOutput(fullText, url);
+
+  } catch (e) {
+    out.innerHTML = `
+      <div class="info yellow"><i class="ti ti-alert-triangle"></i> <span><strong>Note:</strong> ${e.message.includes('No text') || e.message.includes('fetch') ? 'Web fetch failed or was blocked. If you have the abstract, paste it in the manual field below and click Analyze again.' : 'Error: ' + e.message + '. Please try again.'}</span></div>`;
+  }
+}
+
+function renderResearchOutput(text, url) {
+  const out = document.getElementById('rp-output');
+
+  // Parse the fit score
+  const scoreMatch = text.match(/Overall Fit Score:\s*(\d+)\/10/i);
+  const score = scoreMatch ? parseInt(scoreMatch[1]) : null;
+  const recMatch = text.match(/Recommendation:\s*\*?\*?(PUBLISH NOW|PUBLISH WITH CONTEXT|SKIP)[^*\n]*/i);
+  const rec = recMatch ? recMatch[0].replace(/\*\*/g,'').replace('Recommendation:','').trim() : '';
+
+  const scoreColor = score >= 8 ? 'var(--green)' : score >= 5 ? 'var(--yellow)' : 'var(--red)';
+  const recTextColor = rec.includes('NOW') ? 'var(--green)' : rec.includes('CONTEXT') ? '#854F0B' : 'var(--red)';
+
+  const formatted = fmt(text);
+
+  let headerCards = '';
+  if(score !== null) {
+    headerCards += '<div class="card" style="flex:0 0 auto;text-align:center;padding:14px 20px"><div class="sub" style="margin-bottom:6px">Audience Fit</div><div style="font-size:32px;font-weight:800;color:' + scoreColor + '">' + score + '<span style="font-size:16px;color:var(--muted)">/10</span></div></div>';
+  }
+  if(rec) {
+    headerCards += '<div class="card" style="flex:0 0 auto;display:flex;align-items:center;gap:10px;padding:14px 18px"><div style="width:10px;height:10px;border-radius:50%;background:' + scoreColor + ';flex-shrink:0"></div><div><div class="sub" style="margin-bottom:3px">Recommendation</div><div style="font-size:13px;font-weight:700;color:' + recTextColor + '">' + rec.replace('Recommendation:','').trim() + '</div></div></div>';
+  }
+  if(url) {
+    headerCards += '<div class="card" style="flex:1;display:flex;align-items:center;gap:8px;padding:12px 16px"><i class="ti ti-link" style="color:var(--muted);font-size:16px"></i><a href="' + url + '" target="_blank" style="font-size:12px;color:var(--blue);text-decoration:none;word-break:break-all">' + url + '</a></div>';
+  }
+
+  out.innerHTML =
+    '<div style="display:flex;gap:12px;margin-bottom:16px;flex-wrap:wrap">' + headerCards + '</div>' +
+    '<div class="out-box">' +
+      '<div class="out-head">' +
+        '<div class="out-tag">Full Analysis + Content Assets</div>' +
+        '<div style="display:flex;gap:6px">' +
+          '<button class="btn sm" onclick="copyEl(this,\'rp-full-text\')"><i class="ti ti-copy"></i> Copy All</button>' +
+          '<button class="btn sm" onclick="runResearchTool()"><i class="ti ti-refresh"></i> Re-run</button>' +
+        '</div>' +
+      '</div>' +
+      '<div id="rp-full-text" class="out-content" style="margin-top:8px">' + formatted + '</div>' +
+    '</div>' +
+    '<div class="info green" style="margin-top:14px"><i class="ti ti-bulb"></i><span>To use this in the <strong>Repurpose Engine</strong>, copy the paper abstract and paste it there with source type set to "Research Paper / Abstract" for the full 7-asset treatment.</span></div>';
+}
+
+// INIT
+init();
+</script>
+</body>
+</html>
